@@ -1,0 +1,2419 @@
+{
+	"schemaVersion": "2.0",
+	"id": 0,
+	"name": "rae-noise",
+	"variant": "project",
+	"kind": 1,
+	"flags": {},
+	"comment": {
+		"summary": [
+			{
+				"kind": "text",
+				"text": "**rae-noise** — WebGL2-powered procedural noise for real-time visual effects.\n\nThis library provides a layer-based noise renderer that composites multiple\nconfigurable noise patterns (simplex, perlin, worley, fbm, curl) onto an\nHTML canvas in real time.\n\n## Quick start\n\n"
+			},
+			{
+				"kind": "code",
+				"text": "```ts\nimport { createRenderer, defaultLayer } from \"rae-noise\";\n\nconst renderer = createRenderer(document.querySelector(\"canvas\")!);\nrenderer.addLayer({ noiseType: \"fbm\", scale: 4, speed: 0.2 });\n```"
+			},
+			{
+				"kind": "text",
+				"text": "\n\n## API surface\n\n| Export             | Kind     | Description                                    |\n|--------------------|----------|------------------------------------------------|\n| "
+			},
+			{
+				"kind": "inline-tag",
+				"tag": "@link",
+				"text": "createRenderer",
+				"target": 46
+			},
+			{
+				"kind": "text",
+				"text": " | function | Creates a renderer bound to a canvas element   |\n| "
+			},
+			{
+				"kind": "inline-tag",
+				"tag": "@link",
+				"text": "defaultLayer",
+				"target": 49
+			},
+			{
+				"kind": "text",
+				"text": "   | function | Returns a layer config with sensible defaults  |\n| "
+			},
+			{
+				"kind": "inline-tag",
+				"tag": "@link",
+				"text": "NoiseLayer",
+				"target": 1
+			},
+			{
+				"kind": "text",
+				"text": "     | type     | Full configuration for a single noise layer    |\n| "
+			},
+			{
+				"kind": "inline-tag",
+				"tag": "@link",
+				"text": "RaeNoiseRenderer",
+				"target": 18
+			},
+			{
+				"kind": "text",
+				"text": " | type   | Public interface for the renderer              |\n| "
+			},
+			{
+				"kind": "inline-tag",
+				"tag": "@link",
+				"text": "NoiseType",
+				"target": 42
+			},
+			{
+				"kind": "text",
+				"text": "      | type     | Union of supported noise algorithms            |\n| "
+			},
+			{
+				"kind": "inline-tag",
+				"tag": "@link",
+				"text": "BlendMode",
+				"target": 43
+			},
+			{
+				"kind": "text",
+				"text": "      | type     | Union of supported blend modes                 |\n| "
+			},
+			{
+				"kind": "inline-tag",
+				"tag": "@link",
+				"text": "FlowType",
+				"target": 45
+			},
+			{
+				"kind": "text",
+				"text": "       | type     | Union of supported animation flow types        |\n| "
+			},
+			{
+				"kind": "inline-tag",
+				"tag": "@link",
+				"text": "PaletteStop",
+				"target": 44
+			},
+			{
+				"kind": "text",
+				"text": "    | type     | RGB color triplet "
+			},
+			{
+				"kind": "code",
+				"text": "`[r, g, b]`"
+			},
+			{
+				"kind": "text",
+				"text": " in "
+			},
+			{
+				"kind": "code",
+				"text": "`[0, 1]`"
+			},
+			{
+				"kind": "text",
+				"text": "     |"
+			}
+		]
+	},
+	"children": [
+		{
+			"id": 1,
+			"name": "NoiseLayer",
+			"variant": "declaration",
+			"kind": 256,
+			"flags": {},
+			"comment": {
+				"summary": [
+					{
+						"kind": "text",
+						"text": "Configuration for a single noise layer. Multiple layers are composited together\nby the renderer in stack order using each layer's "
+					},
+					{
+						"kind": "inline-tag",
+						"tag": "@link",
+						"text": "blendMode",
+						"target": 14
+					},
+					{
+						"kind": "text",
+						"text": " and "
+					},
+					{
+						"kind": "inline-tag",
+						"tag": "@link",
+						"text": "opacity",
+						"target": 13
+					},
+					{
+						"kind": "text",
+						"text": ".\n\nCreate a layer with sensible defaults via "
+					},
+					{
+						"kind": "inline-tag",
+						"tag": "@link",
+						"text": "defaultLayer",
+						"target": 49
+					},
+					{
+						"kind": "text",
+						"text": ", then override\nindividual properties as needed."
+					}
+				]
+			},
+			"children": [
+				{
+					"id": 15,
+					"name": "animate",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Whether this layer's noise coordinates evolve over time."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "types/index.d.ts",
+							"line": 99,
+							"character": 2,
+							"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L99"
+						}
+					],
+					"type": {
+						"type": "intrinsic",
+						"name": "boolean"
+					}
+				},
+				{
+					"id": 14,
+					"name": "blendMode",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "How this layer composites onto the layers below it."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "types/index.d.ts",
+							"line": 97,
+							"character": 2,
+							"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L97"
+						}
+					],
+					"type": {
+						"type": "reference",
+						"target": 43,
+						"name": "BlendMode",
+						"package": "rae-noise"
+					}
+				},
+				{
+					"id": 11,
+					"name": "brightness",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Brightness offset added after contrast is applied. "
+							},
+							{
+								"kind": "code",
+								"text": "`0`"
+							},
+							{
+								"kind": "text",
+								"text": " is neutral; positive\nvalues brighten, negative values darken. Range: "
+							},
+							{
+								"kind": "code",
+								"text": "`-1`"
+							},
+							{
+								"kind": "text",
+								"text": " – "
+							},
+							{
+								"kind": "code",
+								"text": "`1`"
+							},
+							{
+								"kind": "text",
+								"text": "."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "types/index.d.ts",
+							"line": 86,
+							"character": 2,
+							"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L86"
+						}
+					],
+					"type": {
+						"type": "intrinsic",
+						"name": "number"
+					}
+				},
+				{
+					"id": 10,
+					"name": "contrast",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Contrast adjustment applied to the noise output. "
+							},
+							{
+								"kind": "code",
+								"text": "`1.0`"
+							},
+							{
+								"kind": "text",
+								"text": " is neutral; values above\n"
+							},
+							{
+								"kind": "code",
+								"text": "`1.0`"
+							},
+							{
+								"kind": "text",
+								"text": " increase contrast, values below soften it. Range: "
+							},
+							{
+								"kind": "code",
+								"text": "`0.1`"
+							},
+							{
+								"kind": "text",
+								"text": " – "
+							},
+							{
+								"kind": "code",
+								"text": "`4`"
+							},
+							{
+								"kind": "text",
+								"text": "."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "types/index.d.ts",
+							"line": 81,
+							"character": 2,
+							"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L81"
+						}
+					],
+					"type": {
+						"type": "intrinsic",
+						"name": "number"
+					}
+				},
+				{
+					"id": 17,
+					"name": "curlStrength",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Curl flow strength. Advects the sampling point along a curl noise vector field,\nproducing fluid-like displacement. "
+							},
+							{
+								"kind": "code",
+								"text": "`0`"
+							},
+							{
+								"kind": "text",
+								"text": " disables curl flow."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "types/index.d.ts",
+							"line": 109,
+							"character": 2,
+							"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L109"
+						}
+					],
+					"type": {
+						"type": "intrinsic",
+						"name": "number"
+					}
+				},
+				{
+					"id": 8,
+					"name": "direction",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Normalized 2D direction vector "
+							},
+							{
+								"kind": "code",
+								"text": "`[x, y]`"
+							},
+							{
+								"kind": "text",
+								"text": " for linear and turbulent flow types.\nControls the direction the noise pattern moves when animated."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "types/index.d.ts",
+							"line": 74,
+							"character": 2,
+							"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L74"
+						}
+					],
+					"type": {
+						"type": "tuple",
+						"elements": [
+							{
+								"type": "intrinsic",
+								"name": "number"
+							},
+							{
+								"type": "intrinsic",
+								"name": "number"
+							}
+						]
+					}
+				},
+				{
+					"id": 9,
+					"name": "flowType",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "The animation flow pattern applied when "
+							},
+							{
+								"kind": "inline-tag",
+								"tag": "@link",
+								"text": "animate",
+								"target": 15
+							},
+							{
+								"kind": "text",
+								"text": " is "
+							},
+							{
+								"kind": "code",
+								"text": "`true`"
+							},
+							{
+								"kind": "text",
+								"text": "."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "types/index.d.ts",
+							"line": 76,
+							"character": 2,
+							"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L76"
+						}
+					],
+					"type": {
+						"type": "reference",
+						"target": 45,
+						"name": "FlowType",
+						"package": "rae-noise"
+					}
+				},
+				{
+					"id": 2,
+					"name": "id",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Unique identifier assigned by the renderer when a layer is added."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "types/index.d.ts",
+							"line": 53,
+							"character": 2,
+							"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L53"
+						}
+					],
+					"type": {
+						"type": "intrinsic",
+						"name": "string"
+					}
+				},
+				{
+					"id": 3,
+					"name": "name",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Human-readable display name shown in the layer UI."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "types/index.d.ts",
+							"line": 55,
+							"character": 2,
+							"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L55"
+						}
+					],
+					"type": {
+						"type": "intrinsic",
+						"name": "string"
+					}
+				},
+				{
+					"id": 4,
+					"name": "noiseType",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "The noise algorithm used to generate this layer's pattern."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "types/index.d.ts",
+							"line": 57,
+							"character": 2,
+							"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L57"
+						}
+					],
+					"type": {
+						"type": "reference",
+						"target": 42,
+						"name": "NoiseType",
+						"package": "rae-noise"
+					}
+				},
+				{
+					"id": 6,
+					"name": "octaves",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Number of octaves for fractal noise ("
+							},
+							{
+								"kind": "code",
+								"text": "`fbm`"
+							},
+							{
+								"kind": "text",
+								"text": " type only). Each octave adds\nprogressively finer detail at half the amplitude. Range: "
+							},
+							{
+								"kind": "code",
+								"text": "`1`"
+							},
+							{
+								"kind": "text",
+								"text": " – "
+							},
+							{
+								"kind": "code",
+								"text": "`8`"
+							},
+							{
+								"kind": "text",
+								"text": "."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "types/index.d.ts",
+							"line": 67,
+							"character": 2,
+							"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L67"
+						}
+					],
+					"type": {
+						"type": "intrinsic",
+						"name": "number"
+					}
+				},
+				{
+					"id": 13,
+					"name": "opacity",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Layer opacity for blending. "
+							},
+							{
+								"kind": "code",
+								"text": "`0`"
+							},
+							{
+								"kind": "text",
+								"text": " is fully transparent, "
+							},
+							{
+								"kind": "code",
+								"text": "`1`"
+							},
+							{
+								"kind": "text",
+								"text": " is fully opaque."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "types/index.d.ts",
+							"line": 95,
+							"character": 2,
+							"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L95"
+						}
+					],
+					"type": {
+						"type": "intrinsic",
+						"name": "number"
+					}
+				},
+				{
+					"id": 12,
+					"name": "palette",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Color palette used to map noise values to colors. The noise output "
+							},
+							{
+								"kind": "code",
+								"text": "`[0, 1]`"
+							},
+							{
+								"kind": "text",
+								"text": " is\ninterpolated across these stops in order. Minimum 2 stops, maximum 8."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "types/index.d.ts",
+							"line": 91,
+							"character": 2,
+							"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L91"
+						}
+					],
+					"type": {
+						"type": "array",
+						"elementType": {
+							"type": "reference",
+							"target": 44,
+							"name": "PaletteStop",
+							"package": "rae-noise"
+						}
+					}
+				},
+				{
+					"id": 5,
+					"name": "scale",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Spatial frequency multiplier. Higher values produce finer, more detailed noise;\nlower values produce broader, smoother patterns. Typical range: "
+							},
+							{
+								"kind": "code",
+								"text": "`0.1`"
+							},
+							{
+								"kind": "text",
+								"text": " – "
+							},
+							{
+								"kind": "code",
+								"text": "`12`"
+							},
+							{
+								"kind": "text",
+								"text": "."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "types/index.d.ts",
+							"line": 62,
+							"character": 2,
+							"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L62"
+						}
+					],
+					"type": {
+						"type": "intrinsic",
+						"name": "number"
+					}
+				},
+				{
+					"id": 7,
+					"name": "speed",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Animation speed multiplier. "
+							},
+							{
+								"kind": "code",
+								"text": "`0`"
+							},
+							{
+								"kind": "text",
+								"text": " freezes the layer; higher values animate faster."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "types/index.d.ts",
+							"line": 69,
+							"character": 2,
+							"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L69"
+						}
+					],
+					"type": {
+						"type": "intrinsic",
+						"name": "number"
+					}
+				},
+				{
+					"id": 16,
+					"name": "warp",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Domain warp intensity. Displaces the noise sampling coordinates using a secondary\nsimplex noise field, creating organic distortion. "
+							},
+							{
+								"kind": "code",
+								"text": "`0`"
+							},
+							{
+								"kind": "text",
+								"text": " disables warping."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "types/index.d.ts",
+							"line": 104,
+							"character": 2,
+							"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L104"
+						}
+					],
+					"type": {
+						"type": "intrinsic",
+						"name": "number"
+					}
+				}
+			],
+			"groups": [
+				{
+					"title": "Properties",
+					"children": [
+						15,
+						14,
+						11,
+						10,
+						17,
+						8,
+						9,
+						2,
+						3,
+						4,
+						6,
+						13,
+						12,
+						5,
+						7,
+						16
+					]
+				}
+			],
+			"sources": [
+				{
+					"fileName": "types/index.d.ts",
+					"line": 51,
+					"character": 17,
+					"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L51"
+				}
+			]
+		},
+		{
+			"id": 18,
+			"name": "RaeNoiseRenderer",
+			"variant": "declaration",
+			"kind": 256,
+			"flags": {},
+			"comment": {
+				"summary": [
+					{
+						"kind": "text",
+						"text": "Public interface for the rae-noise renderer. Manages a stack of "
+					},
+					{
+						"kind": "inline-tag",
+						"tag": "@link",
+						"text": "NoiseLayer",
+						"target": 1
+					},
+					{
+						"kind": "text",
+						"text": "s,\ncomposites them in real time via WebGL2, and renders to the target canvas.\n\nObtain an instance via "
+					},
+					{
+						"kind": "inline-tag",
+						"tag": "@link",
+						"text": "createRenderer",
+						"target": 46
+					},
+					{
+						"kind": "text",
+						"text": "."
+					}
+				],
+				"blockTags": [
+					{
+						"tag": "@example",
+						"content": [
+							{
+								"kind": "code",
+								"text": "```ts\nimport { createRenderer, defaultLayer } from \"rae-noise\";\n\nconst renderer = createRenderer(document.querySelector(\"canvas\")!);\nrenderer.addLayer({ ...defaultLayer(), noiseType: \"fbm\", scale: 4 });\n```"
+							}
+						]
+					}
+				]
+			},
+			"children": [
+				{
+					"id": 19,
+					"name": "addLayer",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Adds a new noise layer to the top of the stack."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "types/index.d.ts",
+							"line": 133,
+							"character": 2,
+							"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L133"
+						}
+					],
+					"type": {
+						"type": "reflection",
+						"declaration": {
+							"id": 20,
+							"name": "__type",
+							"variant": "declaration",
+							"kind": 65536,
+							"flags": {},
+							"signatures": [
+								{
+									"id": 21,
+									"name": "__type",
+									"variant": "signature",
+									"kind": 4096,
+									"flags": {},
+									"comment": {
+										"summary": [],
+										"blockTags": [
+											{
+												"tag": "@returns",
+												"content": [
+													{
+														"kind": "text",
+														"text": "The unique "
+													},
+													{
+														"kind": "code",
+														"text": "`id`"
+													},
+													{
+														"kind": "text",
+														"text": " assigned to the new layer."
+													}
+												]
+											}
+										]
+									},
+									"parameters": [
+										{
+											"id": 22,
+											"name": "layer",
+											"variant": "param",
+											"kind": 32768,
+											"flags": {
+												"isOptional": true
+											},
+											"comment": {
+												"summary": [
+													{
+														"kind": "text",
+														"text": "Optional partial configuration merged with "
+													},
+													{
+														"kind": "inline-tag",
+														"tag": "@link",
+														"text": "defaultLayer",
+														"target": 49
+													},
+													{
+														"kind": "text",
+														"text": " defaults."
+													}
+												]
+											},
+											"type": {
+												"type": "reference",
+												"target": {
+													"packageName": "typescript",
+													"packagePath": "lib/lib.es5.d.ts",
+													"qualifiedName": "Partial"
+												},
+												"typeArguments": [
+													{
+														"type": "reference",
+														"target": 1,
+														"name": "NoiseLayer",
+														"package": "rae-noise"
+													}
+												],
+												"name": "Partial",
+												"package": "typescript"
+											}
+										}
+									],
+									"type": {
+										"type": "intrinsic",
+										"name": "string"
+									}
+								}
+							]
+						}
+					}
+				},
+				{
+					"id": 35,
+					"name": "destroy",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Stops the render loop, releases the WebGL program and vertex array, and\ndisconnects the resize observer. Call this when the renderer is no longer needed."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "types/index.d.ts",
+							"line": 157,
+							"character": 2,
+							"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L157"
+						}
+					],
+					"type": {
+						"type": "reflection",
+						"declaration": {
+							"id": 36,
+							"name": "__type",
+							"variant": "declaration",
+							"kind": 65536,
+							"flags": {},
+							"signatures": [
+								{
+									"id": 37,
+									"name": "__type",
+									"variant": "signature",
+									"kind": 4096,
+									"flags": {},
+									"type": {
+										"type": "intrinsic",
+										"name": "void"
+									}
+								}
+							]
+						}
+					}
+				},
+				{
+					"id": 32,
+					"name": "getLayers",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Returns a shallow copy of the current layer stack, ordered bottom to top."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "types/index.d.ts",
+							"line": 152,
+							"character": 2,
+							"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L152"
+						}
+					],
+					"type": {
+						"type": "reflection",
+						"declaration": {
+							"id": 33,
+							"name": "__type",
+							"variant": "declaration",
+							"kind": 65536,
+							"flags": {},
+							"signatures": [
+								{
+									"id": 34,
+									"name": "__type",
+									"variant": "signature",
+									"kind": 4096,
+									"flags": {},
+									"type": {
+										"type": "array",
+										"elementType": {
+											"type": "reference",
+											"target": 1,
+											"name": "NoiseLayer",
+											"package": "rae-noise"
+										}
+									}
+								}
+							]
+						}
+					}
+				},
+				{
+					"id": 23,
+					"name": "removeLayer",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Removes a layer by its id. If the id is not found, this is a no-op."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "types/index.d.ts",
+							"line": 139,
+							"character": 2,
+							"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L139"
+						}
+					],
+					"type": {
+						"type": "reflection",
+						"declaration": {
+							"id": 24,
+							"name": "__type",
+							"variant": "declaration",
+							"kind": 65536,
+							"flags": {},
+							"signatures": [
+								{
+									"id": 25,
+									"name": "__type",
+									"variant": "signature",
+									"kind": 4096,
+									"flags": {},
+									"parameters": [
+										{
+											"id": 26,
+											"name": "id",
+											"variant": "param",
+											"kind": 32768,
+											"flags": {},
+											"comment": {
+												"summary": [
+													{
+														"kind": "text",
+														"text": "The layer id returned by "
+													},
+													{
+														"kind": "inline-tag",
+														"tag": "@link",
+														"text": "addLayer",
+														"target": 19
+													},
+													{
+														"kind": "text",
+														"text": "."
+													}
+												]
+											},
+											"type": {
+												"type": "intrinsic",
+												"name": "string"
+											}
+										}
+									],
+									"type": {
+										"type": "intrinsic",
+										"name": "void"
+									}
+								}
+							]
+						}
+					}
+				},
+				{
+					"id": 38,
+					"name": "reorderLayers",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Reorders layers to match the given id sequence. Ids not present in the\ncurrent stack are ignored. If the resulting order has fewer layers than\nthe current stack, the reorder is skipped entirely."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "types/index.d.ts",
+							"line": 165,
+							"character": 2,
+							"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L165"
+						}
+					],
+					"type": {
+						"type": "reflection",
+						"declaration": {
+							"id": 39,
+							"name": "__type",
+							"variant": "declaration",
+							"kind": 65536,
+							"flags": {},
+							"signatures": [
+								{
+									"id": 40,
+									"name": "__type",
+									"variant": "signature",
+									"kind": 4096,
+									"flags": {},
+									"parameters": [
+										{
+											"id": 41,
+											"name": "ids",
+											"variant": "param",
+											"kind": 32768,
+											"flags": {},
+											"comment": {
+												"summary": [
+													{
+														"kind": "text",
+														"text": "Layer ids in the desired order (bottom to top)."
+													}
+												]
+											},
+											"type": {
+												"type": "array",
+												"elementType": {
+													"type": "intrinsic",
+													"name": "string"
+												}
+											}
+										}
+									],
+									"type": {
+										"type": "intrinsic",
+										"name": "void"
+									}
+								}
+							]
+						}
+					}
+				},
+				{
+					"id": 27,
+					"name": "updateLayer",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Patches one or more properties on an existing layer. Structural changes\n(noise type, blend mode, octaves, warp, animate) trigger an automatic\nshader recompilation."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "types/index.d.ts",
+							"line": 148,
+							"character": 2,
+							"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L148"
+						}
+					],
+					"type": {
+						"type": "reflection",
+						"declaration": {
+							"id": 28,
+							"name": "__type",
+							"variant": "declaration",
+							"kind": 65536,
+							"flags": {},
+							"signatures": [
+								{
+									"id": 29,
+									"name": "__type",
+									"variant": "signature",
+									"kind": 4096,
+									"flags": {},
+									"parameters": [
+										{
+											"id": 30,
+											"name": "id",
+											"variant": "param",
+											"kind": 32768,
+											"flags": {},
+											"comment": {
+												"summary": [
+													{
+														"kind": "text",
+														"text": "The layer id to update."
+													}
+												]
+											},
+											"type": {
+												"type": "intrinsic",
+												"name": "string"
+											}
+										},
+										{
+											"id": 31,
+											"name": "patch",
+											"variant": "param",
+											"kind": 32768,
+											"flags": {},
+											"comment": {
+												"summary": [
+													{
+														"kind": "text",
+														"text": "A partial layer object with the properties to change."
+													}
+												]
+											},
+											"type": {
+												"type": "reference",
+												"target": {
+													"packageName": "typescript",
+													"packagePath": "lib/lib.es5.d.ts",
+													"qualifiedName": "Partial"
+												},
+												"typeArguments": [
+													{
+														"type": "reference",
+														"target": 1,
+														"name": "NoiseLayer",
+														"package": "rae-noise"
+													}
+												],
+												"name": "Partial",
+												"package": "typescript"
+											}
+										}
+									],
+									"type": {
+										"type": "intrinsic",
+										"name": "void"
+									}
+								}
+							]
+						}
+					}
+				}
+			],
+			"groups": [
+				{
+					"title": "Properties",
+					"children": [
+						19,
+						35,
+						32,
+						23,
+						38,
+						27
+					]
+				}
+			],
+			"sources": [
+				{
+					"fileName": "types/index.d.ts",
+					"line": 126,
+					"character": 17,
+					"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L126"
+				}
+			]
+		},
+		{
+			"id": 43,
+			"name": "BlendMode",
+			"variant": "declaration",
+			"kind": 2097152,
+			"flags": {},
+			"comment": {
+				"summary": [
+					{
+						"kind": "text",
+						"text": "Blend modes that control how a layer composites onto the layers beneath it.\n\n- "
+					},
+					{
+						"kind": "code",
+						"text": "`add`"
+					},
+					{
+						"kind": "text",
+						"text": " — Additive blending, brightens the result by summing color values.\n- "
+					},
+					{
+						"kind": "code",
+						"text": "`multiply`"
+					},
+					{
+						"kind": "text",
+						"text": " — Multiplies source and destination, darkening the result.\n- "
+					},
+					{
+						"kind": "code",
+						"text": "`screen`"
+					},
+					{
+						"kind": "text",
+						"text": " — Inverse multiply, lightens the result (useful for glows).\n- "
+					},
+					{
+						"kind": "code",
+						"text": "`overlay`"
+					},
+					{
+						"kind": "text",
+						"text": " — Combines multiply and screen depending on base luminance, increasing contrast."
+					}
+				]
+			},
+			"sources": [
+				{
+					"fileName": "types/index.d.ts",
+					"line": 20,
+					"character": 12,
+					"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L20"
+				}
+			],
+			"type": {
+				"type": "union",
+				"types": [
+					{
+						"type": "literal",
+						"value": "add"
+					},
+					{
+						"type": "literal",
+						"value": "multiply"
+					},
+					{
+						"type": "literal",
+						"value": "screen"
+					},
+					{
+						"type": "literal",
+						"value": "overlay"
+					}
+				]
+			}
+		},
+		{
+			"id": 45,
+			"name": "FlowType",
+			"variant": "declaration",
+			"kind": 2097152,
+			"flags": {},
+			"comment": {
+				"summary": [
+					{
+						"kind": "text",
+						"text": "Flow types that control how noise coordinates evolve over time when animation is enabled.\n\n- "
+					},
+					{
+						"kind": "code",
+						"text": "`linear`"
+					},
+					{
+						"kind": "text",
+						"text": " — Translates the noise field along the "
+					},
+					{
+						"kind": "inline-tag",
+						"tag": "@link",
+						"text": "direction",
+						"target": 8,
+						"tsLinkText": "direction"
+					},
+					{
+						"kind": "text",
+						"text": " vector.\n- "
+					},
+					{
+						"kind": "code",
+						"text": "`radial`"
+					},
+					{
+						"kind": "text",
+						"text": " — Expands the noise field outward from the center over time.\n- "
+					},
+					{
+						"kind": "code",
+						"text": "`spiral`"
+					},
+					{
+						"kind": "text",
+						"text": " — Rotates the noise field around the center at a constant angular rate.\n- "
+					},
+					{
+						"kind": "code",
+						"text": "`vortex`"
+					},
+					{
+						"kind": "text",
+						"text": " — Distance-dependent rotation where inner regions spin faster than outer regions.\n- "
+					},
+					{
+						"kind": "code",
+						"text": "`turbulent`"
+					},
+					{
+						"kind": "text",
+						"text": " — Linear translation combined with simplex-based domain jitter for chaotic motion."
+					}
+				]
+			},
+			"sources": [
+				{
+					"fileName": "types/index.d.ts",
+					"line": 31,
+					"character": 12,
+					"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L31"
+				}
+			],
+			"type": {
+				"type": "union",
+				"types": [
+					{
+						"type": "literal",
+						"value": "linear"
+					},
+					{
+						"type": "literal",
+						"value": "radial"
+					},
+					{
+						"type": "literal",
+						"value": "spiral"
+					},
+					{
+						"type": "literal",
+						"value": "vortex"
+					},
+					{
+						"type": "literal",
+						"value": "turbulent"
+					}
+				]
+			}
+		},
+		{
+			"id": 42,
+			"name": "NoiseType",
+			"variant": "declaration",
+			"kind": 2097152,
+			"flags": {},
+			"comment": {
+				"summary": [
+					{
+						"kind": "text",
+						"text": "Available noise generation algorithms.\n\n- "
+					},
+					{
+						"kind": "code",
+						"text": "`simplex`"
+					},
+					{
+						"kind": "text",
+						"text": " — Simplex noise, a gradient noise with fewer directional artifacts than Perlin.\n- "
+					},
+					{
+						"kind": "code",
+						"text": "`perlin`"
+					},
+					{
+						"kind": "text",
+						"text": " — Classic Perlin noise, a widely-used gradient noise function.\n- "
+					},
+					{
+						"kind": "code",
+						"text": "`worley`"
+					},
+					{
+						"kind": "text",
+						"text": " — Worley (cellular) noise, produces organic cell-like patterns.\n- "
+					},
+					{
+						"kind": "code",
+						"text": "`fbm`"
+					},
+					{
+						"kind": "text",
+						"text": " — Fractal Brownian Motion, layers multiple octaves of simplex noise for natural-looking detail.\n- "
+					},
+					{
+						"kind": "code",
+						"text": "`curl`"
+					},
+					{
+						"kind": "text",
+						"text": " — Curl noise, derived from the curl of a potential field — produces divergence-free, fluid-like patterns."
+					}
+				]
+			},
+			"sources": [
+				{
+					"fileName": "types/index.d.ts",
+					"line": 10,
+					"character": 12,
+					"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L10"
+				}
+			],
+			"type": {
+				"type": "union",
+				"types": [
+					{
+						"type": "literal",
+						"value": "simplex"
+					},
+					{
+						"type": "literal",
+						"value": "perlin"
+					},
+					{
+						"type": "literal",
+						"value": "worley"
+					},
+					{
+						"type": "literal",
+						"value": "fbm"
+					},
+					{
+						"type": "literal",
+						"value": "curl"
+					}
+				]
+			}
+		},
+		{
+			"id": 44,
+			"name": "PaletteStop",
+			"variant": "declaration",
+			"kind": 2097152,
+			"flags": {},
+			"comment": {
+				"summary": [
+					{
+						"kind": "text",
+						"text": "An RGB color triplet where each channel is a float in the range "
+					},
+					{
+						"kind": "code",
+						"text": "`[0, 1]`"
+					},
+					{
+						"kind": "text",
+						"text": "."
+					}
+				],
+				"blockTags": [
+					{
+						"tag": "@example",
+						"content": [
+							{
+								"kind": "code",
+								"text": "```ts\nconst white: PaletteStop = [1, 1, 1];\nconst red:   PaletteStop = [1, 0, 0];\n```"
+							}
+						]
+					}
+				]
+			},
+			"sources": [
+				{
+					"fileName": "types/index.d.ts",
+					"line": 42,
+					"character": 12,
+					"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/types/index.d.ts#L42"
+				}
+			],
+			"type": {
+				"type": "tuple",
+				"elements": [
+					{
+						"type": "intrinsic",
+						"name": "number"
+					},
+					{
+						"type": "intrinsic",
+						"name": "number"
+					},
+					{
+						"type": "intrinsic",
+						"name": "number"
+					}
+				]
+			}
+		},
+		{
+			"id": 46,
+			"name": "createRenderer",
+			"variant": "declaration",
+			"kind": 64,
+			"flags": {},
+			"sources": [
+				{
+					"fileName": "shader/renderer.ts",
+					"line": 336,
+					"character": 16,
+					"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/shader/renderer.ts#L336"
+				}
+			],
+			"signatures": [
+				{
+					"id": 47,
+					"name": "createRenderer",
+					"variant": "signature",
+					"kind": 4096,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Creates a new "
+							},
+							{
+								"kind": "inline-tag",
+								"tag": "@link",
+								"text": "RaeNoiseRenderer",
+								"target": 18
+							},
+							{
+								"kind": "text",
+								"text": " bound to the given canvas element.\n\nThis is the main entry point for the library. It initializes a WebGL2 context,\nsets up a fullscreen quad, and starts a "
+							},
+							{
+								"kind": "code",
+								"text": "`requestAnimationFrame`"
+							},
+							{
+								"kind": "text",
+								"text": " render loop.\nThe canvas is automatically resized to match its CSS dimensions at the\ndevice's pixel ratio."
+							}
+						],
+						"blockTags": [
+							{
+								"tag": "@returns",
+								"content": [
+									{
+										"kind": "text",
+										"text": "A renderer instance ready to accept layers."
+									}
+								]
+							},
+							{
+								"tag": "@throws",
+								"content": [
+									{
+										"kind": "text",
+										"text": "If the browser does not support WebGL2."
+									}
+								]
+							},
+							{
+								"tag": "@example",
+								"content": [
+									{
+										"kind": "code",
+										"text": "```ts\nimport { createRenderer } from \"rae-noise\";\n\nconst canvas = document.querySelector<HTMLCanvasElement>(\"#noise\")!;\nconst renderer = createRenderer(canvas);\n\nrenderer.addLayer({ noiseType: \"fbm\", scale: 4, speed: 0.2 });\nrenderer.addLayer({ noiseType: \"worley\", blendMode: \"screen\", opacity: 0.5 });\n\n// Later, clean up:\nrenderer.destroy();\n```"
+									}
+								]
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "shader/renderer.ts",
+							"line": 336,
+							"character": 16,
+							"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/shader/renderer.ts#L336"
+						}
+					],
+					"parameters": [
+						{
+							"id": 48,
+							"name": "canvas",
+							"variant": "param",
+							"kind": 32768,
+							"flags": {},
+							"comment": {
+								"summary": [
+									{
+										"kind": "text",
+										"text": "The "
+									},
+									{
+										"kind": "code",
+										"text": "`<canvas>`"
+									},
+									{
+										"kind": "text",
+										"text": " element to render into. Must support WebGL2."
+									}
+								]
+							},
+							"type": {
+								"type": "reference",
+								"target": {
+									"packageName": "typescript",
+									"packagePath": "lib/lib.dom.d.ts",
+									"qualifiedName": "HTMLCanvasElement"
+								},
+								"name": "HTMLCanvasElement",
+								"package": "typescript"
+							}
+						}
+					],
+					"type": {
+						"type": "reference",
+						"target": {
+							"packageName": "rae-noise",
+							"packagePath": "src/shader/renderer.ts",
+							"qualifiedName": "NoiseRenderer"
+						},
+						"name": "NoiseRenderer",
+						"package": "rae-noise"
+					}
+				}
+			]
+		},
+		{
+			"id": 49,
+			"name": "defaultLayer",
+			"variant": "declaration",
+			"kind": 64,
+			"flags": {},
+			"sources": [
+				{
+					"fileName": "shader/renderer.ts",
+					"line": 49,
+					"character": 16,
+					"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/shader/renderer.ts#L49"
+				}
+			],
+			"signatures": [
+				{
+					"id": 50,
+					"name": "defaultLayer",
+					"variant": "signature",
+					"kind": 4096,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Returns a new layer configuration object with sensible defaults.\n\nThe returned object omits "
+							},
+							{
+								"kind": "code",
+								"text": "`id`"
+							},
+							{
+								"kind": "text",
+								"text": " — the renderer assigns one automatically\nwhen the layer is added via "
+							},
+							{
+								"kind": "inline-tag",
+								"tag": "@link",
+								"text": "RaeNoiseRenderer.addLayer",
+								"target": 19
+							},
+							{
+								"kind": "text",
+								"text": ".\n\nDefault values:\n| Property       | Default          |\n|----------------|------------------|\n| "
+							},
+							{
+								"kind": "code",
+								"text": "`noiseType`"
+							},
+							{
+								"kind": "text",
+								"text": "    | "
+							},
+							{
+								"kind": "code",
+								"text": "`\"simplex\"`"
+							},
+							{
+								"kind": "text",
+								"text": "      |\n| "
+							},
+							{
+								"kind": "code",
+								"text": "`scale`"
+							},
+							{
+								"kind": "text",
+								"text": "        | "
+							},
+							{
+								"kind": "code",
+								"text": "`3.0`"
+							},
+							{
+								"kind": "text",
+								"text": "            |\n| "
+							},
+							{
+								"kind": "code",
+								"text": "`octaves`"
+							},
+							{
+								"kind": "text",
+								"text": "      | "
+							},
+							{
+								"kind": "code",
+								"text": "`4`"
+							},
+							{
+								"kind": "text",
+								"text": "              |\n| "
+							},
+							{
+								"kind": "code",
+								"text": "`speed`"
+							},
+							{
+								"kind": "text",
+								"text": "        | "
+							},
+							{
+								"kind": "code",
+								"text": "`0.3`"
+							},
+							{
+								"kind": "text",
+								"text": "            |\n| "
+							},
+							{
+								"kind": "code",
+								"text": "`direction`"
+							},
+							{
+								"kind": "text",
+								"text": "    | "
+							},
+							{
+								"kind": "code",
+								"text": "`[1, 0]`"
+							},
+							{
+								"kind": "text",
+								"text": "         |\n| "
+							},
+							{
+								"kind": "code",
+								"text": "`flowType`"
+							},
+							{
+								"kind": "text",
+								"text": "     | "
+							},
+							{
+								"kind": "code",
+								"text": "`\"linear\"`"
+							},
+							{
+								"kind": "text",
+								"text": "       |\n| "
+							},
+							{
+								"kind": "code",
+								"text": "`contrast`"
+							},
+							{
+								"kind": "text",
+								"text": "     | "
+							},
+							{
+								"kind": "code",
+								"text": "`1.0`"
+							},
+							{
+								"kind": "text",
+								"text": "            |\n| "
+							},
+							{
+								"kind": "code",
+								"text": "`brightness`"
+							},
+							{
+								"kind": "text",
+								"text": "   | "
+							},
+							{
+								"kind": "code",
+								"text": "`0.0`"
+							},
+							{
+								"kind": "text",
+								"text": "            |\n| "
+							},
+							{
+								"kind": "code",
+								"text": "`palette`"
+							},
+							{
+								"kind": "text",
+								"text": "      | black → white    |\n| "
+							},
+							{
+								"kind": "code",
+								"text": "`opacity`"
+							},
+							{
+								"kind": "text",
+								"text": "      | "
+							},
+							{
+								"kind": "code",
+								"text": "`1.0`"
+							},
+							{
+								"kind": "text",
+								"text": "            |\n| "
+							},
+							{
+								"kind": "code",
+								"text": "`blendMode`"
+							},
+							{
+								"kind": "text",
+								"text": "    | "
+							},
+							{
+								"kind": "code",
+								"text": "`\"add\"`"
+							},
+							{
+								"kind": "text",
+								"text": "          |\n| "
+							},
+							{
+								"kind": "code",
+								"text": "`animate`"
+							},
+							{
+								"kind": "text",
+								"text": "      | "
+							},
+							{
+								"kind": "code",
+								"text": "`true`"
+							},
+							{
+								"kind": "text",
+								"text": "           |\n| "
+							},
+							{
+								"kind": "code",
+								"text": "`warp`"
+							},
+							{
+								"kind": "text",
+								"text": "         | "
+							},
+							{
+								"kind": "code",
+								"text": "`0.0`"
+							},
+							{
+								"kind": "text",
+								"text": "            |\n| "
+							},
+							{
+								"kind": "code",
+								"text": "`curlStrength`"
+							},
+							{
+								"kind": "text",
+								"text": " | "
+							},
+							{
+								"kind": "code",
+								"text": "`0.0`"
+							},
+							{
+								"kind": "text",
+								"text": "            |"
+							}
+						],
+						"blockTags": [
+							{
+								"tag": "@returns",
+								"content": [
+									{
+										"kind": "text",
+										"text": "A default layer configuration without an "
+									},
+									{
+										"kind": "code",
+										"text": "`id`"
+									},
+									{
+										"kind": "text",
+										"text": "."
+									}
+								]
+							},
+							{
+								"tag": "@example",
+								"content": [
+									{
+										"kind": "code",
+										"text": "```ts\nimport { createRenderer, defaultLayer } from \"rae-noise\";\n\nconst renderer = createRenderer(canvas);\n// Add a default layer, then customize:\nconst id = renderer.addLayer({ ...defaultLayer(), noiseType: \"worley\", scale: 5 });\n```"
+									}
+								]
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "shader/renderer.ts",
+							"line": 49,
+							"character": 16,
+							"url": "https://github.com/raedotzip/rae-noise/blob/39bdc4ae812fcacc8c1312be9a9a3437d8be6c8a/packages/core/src/shader/renderer.ts#L49"
+						}
+					],
+					"type": {
+						"type": "reference",
+						"target": {
+							"packageName": "typescript",
+							"packagePath": "lib/lib.es5.d.ts",
+							"qualifiedName": "Omit"
+						},
+						"typeArguments": [
+							{
+								"type": "reference",
+								"target": 1,
+								"name": "NoiseLayer",
+								"package": "rae-noise"
+							},
+							{
+								"type": "literal",
+								"value": "id"
+							}
+						],
+						"name": "Omit",
+						"package": "typescript"
+					}
+				}
+			]
+		}
+	],
+	"groups": [
+		{
+			"title": "Interfaces",
+			"children": [
+				1,
+				18
+			]
+		},
+		{
+			"title": "Type Aliases",
+			"children": [
+				43,
+				45,
+				42,
+				44
+			]
+		},
+		{
+			"title": "Functions",
+			"children": [
+				46,
+				49
+			]
+		}
+	],
+	"packageName": "rae-noise",
+	"symbolIdMap": {
+		"0": {
+			"packageName": "rae-noise",
+			"packagePath": "src/index.ts",
+			"qualifiedName": ""
+		},
+		"1": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "NoiseLayer"
+		},
+		"2": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "NoiseLayer.id"
+		},
+		"3": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "NoiseLayer.name"
+		},
+		"4": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "NoiseLayer.noiseType"
+		},
+		"5": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "NoiseLayer.scale"
+		},
+		"6": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "NoiseLayer.octaves"
+		},
+		"7": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "NoiseLayer.speed"
+		},
+		"8": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "NoiseLayer.direction"
+		},
+		"9": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "NoiseLayer.flowType"
+		},
+		"10": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "NoiseLayer.contrast"
+		},
+		"11": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "NoiseLayer.brightness"
+		},
+		"12": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "NoiseLayer.palette"
+		},
+		"13": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "NoiseLayer.opacity"
+		},
+		"14": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "NoiseLayer.blendMode"
+		},
+		"15": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "NoiseLayer.animate"
+		},
+		"16": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "NoiseLayer.warp"
+		},
+		"17": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "NoiseLayer.curlStrength"
+		},
+		"18": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "RaeNoiseRenderer"
+		},
+		"19": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "RaeNoiseRenderer.addLayer"
+		},
+		"20": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "__type"
+		},
+		"21": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "__type"
+		},
+		"22": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "layer"
+		},
+		"23": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "RaeNoiseRenderer.removeLayer"
+		},
+		"24": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "__type"
+		},
+		"25": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "__type"
+		},
+		"26": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "id"
+		},
+		"27": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "RaeNoiseRenderer.updateLayer"
+		},
+		"28": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "__type"
+		},
+		"29": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "__type"
+		},
+		"30": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "id"
+		},
+		"31": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "patch"
+		},
+		"32": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "RaeNoiseRenderer.getLayers"
+		},
+		"33": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "__type"
+		},
+		"34": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "__type"
+		},
+		"35": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "RaeNoiseRenderer.destroy"
+		},
+		"36": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "__type"
+		},
+		"37": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "__type"
+		},
+		"38": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "RaeNoiseRenderer.reorderLayers"
+		},
+		"39": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "__type"
+		},
+		"40": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "__type"
+		},
+		"41": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "ids"
+		},
+		"42": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "NoiseType"
+		},
+		"43": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "BlendMode"
+		},
+		"44": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "PaletteStop"
+		},
+		"45": {
+			"packageName": "rae-noise",
+			"packagePath": "src/types/index.d.ts",
+			"qualifiedName": "FlowType"
+		},
+		"46": {
+			"packageName": "rae-noise",
+			"packagePath": "src/shader/renderer.ts",
+			"qualifiedName": "createRenderer"
+		},
+		"47": {
+			"packageName": "rae-noise",
+			"packagePath": "src/shader/renderer.ts",
+			"qualifiedName": "createRenderer"
+		},
+		"48": {
+			"packageName": "rae-noise",
+			"packagePath": "src/shader/renderer.ts",
+			"qualifiedName": "canvas"
+		},
+		"49": {
+			"packageName": "rae-noise",
+			"packagePath": "src/shader/renderer.ts",
+			"qualifiedName": "defaultLayer"
+		},
+		"50": {
+			"packageName": "rae-noise",
+			"packagePath": "src/shader/renderer.ts",
+			"qualifiedName": "defaultLayer"
+		}
+	},
+	"files": {
+		"entries": {
+			"1": "packages/core/src/index.ts"
+		},
+		"reflections": {
+			"1": 0
+		}
+	}
+}
