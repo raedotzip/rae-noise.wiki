@@ -6,18 +6,18 @@
 
 **Functions**
 
-- [createRenderer()](API:-createRenderer)
-- [defaultLayer()](API:-defaultLayer)
+- [createRenderer()](API-createRenderer)
+- [defaultLayer()](API-defaultLayer)
 
 **Interfaces**
 
-- [NoiseLayer](API:-NoiseLayer)
-- [RaeNoiseRenderer](API:-RaeNoiseRenderer)
+- [NoiseLayer](API-NoiseLayer)
+- [RaeNoiseRenderer](API-RaeNoiseRenderer)
 
 **Types**
 
-- [BlendMode](API:-BlendMode)
-- [FlowType](API:-FlowType)
-- [NoiseType](API:-NoiseType)
-- [PaletteStop](API:-PaletteStop)
+- [BlendMode](API-BlendMode)
+- [FlowType](API-FlowType)
+- [NoiseType](API-NoiseType)
+- [PaletteStop](API-PaletteStop)
 
