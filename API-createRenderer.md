@@ -1,11 +1,11 @@
 # createRenderer()
 
-Creates a new [RaeNoiseRenderer](API-RaeNoiseRenderer) bound to the given canvas element.
+Creates a new renderer bound to the given canvas element.
 
 This is the main entry point for the library. It initializes a WebGL2 context,
-sets up a fullscreen quad, and starts a `requestAnimationFrame` render loop.
-The canvas is automatically resized to match its CSS dimensions at the
-device's pixel ratio.
+registers the built-in noise backend, sets up FBO compositing, and starts a
+`requestAnimationFrame` render loop. The canvas is automatically resized to
+match its CSS dimensions at the device's pixel ratio.
 
 **Returns** A renderer instance ready to accept layers.
 
@@ -24,10 +24,20 @@ renderer.addLayer({ noiseType: "worley", blendMode: "screen", opacity: 0.5 });
 renderer.destroy();
 ```
 
+**Example**
+
+```ts
+const config = { version: 1, layers: [
+  { backend: "noise", noiseType: "fbm", scale: 4, speed: 0.2, ... }
+]};
+const renderer = createRenderer(canvas);
+renderer.importConfig(config);
+```
+
 ## Signature
 
 ```ts
-createRenderer(canvas: [HTMLCanvasElement](API-HTMLCanvasElement)): [NoiseRenderer](API-NoiseRenderer)
+createRenderer(canvas: [HTMLCanvasElement](API-HTMLCanvasElement)): [Renderer](API-Renderer)
 ```
 
 ## Parameters
@@ -36,4 +46,4 @@ createRenderer(canvas: [HTMLCanvasElement](API-HTMLCanvasElement)): [NoiseRender
 |------|------|-------------|
 | `canvas` | [HTMLCanvasElement](API-HTMLCanvasElement) | The `<canvas>` element to render into. Must support WebGL2. |
 
-**Returns:** [NoiseRenderer](API-NoiseRenderer)
+**Returns:** [Renderer](API-Renderer)

@@ -1,6 +1,6 @@
 # RaeNoiseRenderer
 
-Public interface for the rae-noise renderer. Manages a stack of [NoiseLayer](API-NoiseLayer)s,
+Public interface for the rae-noise renderer. Manages a stack of layers,
 composites them in real time via WebGL2, and renders to the target canvas.
 
 Obtain an instance via [createRenderer](API-createRenderer).
@@ -11,7 +11,7 @@ Obtain an instance via [createRenderer](API-createRenderer).
 import { createRenderer, defaultLayer } from "rae-noise";
 
 const renderer = createRenderer(document.querySelector("canvas")!);
-renderer.addLayer({ ...defaultLayer(), noiseType: "fbm", scale: 4 });
+renderer.addLayer({ noiseType: "fbm", scale: 4 });
 ```
 
 ## Properties
@@ -20,20 +20,48 @@ renderer.addLayer({ ...defaultLayer(), noiseType: "fbm", scale: 4 });
 
 **Type:** `(layer: [Partial](API-Partial)) => `string``
 
-Adds a new noise layer to the top of the stack.
+Adds a new layer to the top of the stack.
 
 ### `destroy`
 
 **Type:** `() => `void``
 
-Stops the render loop, releases the WebGL program and vertex array, and
-disconnects the resize observer. Call this when the renderer is no longer needed.
+Stops the render loop, releases all GPU resources, and disconnects
+the resize observer. Call this when the renderer is no longer needed.
+
+### `exportConfig`
+
+**Type:** `() => [RendererConfig](API-RendererConfig)`
+
+Exports the current layer stack as a serializable JSON config.
+Layer ids are stripped — they are reassigned on import.
 
 ### `getLayers`
 
-**Type:** `() => [NoiseLayer](API-NoiseLayer)[]`
+**Type:** `() => [NoiseLayerConfig](API-NoiseLayerConfig)[]`
 
 Returns a shallow copy of the current layer stack, ordered bottom to top.
+
+### `importConfig`
+
+**Type:** `(config: [RendererConfig](API-RendererConfig)) => `void``
+
+Replaces the current layer stack with the layers from a config object.
+Validates and migrates the config if needed.
+
+### `onFps`
+
+**Type:** `(fps: `number`) => `void``
+
+Optional callback invoked roughly every 500 ms with the current
+frames-per-second count. Useful for performance overlays.
+
+### `registerBackend`
+
+**Type:** `(backend: [Backend](API-Backend)) => `void``
+
+Registers a custom rendering backend. Built-in backends (noise) are
+registered automatically.
 
 ### `removeLayer`
 
@@ -45,15 +73,13 @@ Removes a layer by its id. If the id is not found, this is a no-op.
 
 **Type:** `(ids: `string`[]) => `void``
 
-Reorders layers to match the given id sequence. Ids not present in the
-current stack are ignored. If the resulting order has fewer layers than
-the current stack, the reorder is skipped entirely.
+Reorders layers to match the given id sequence. If the resulting order
+has fewer layers than the current stack, the reorder is skipped.
 
 ### `updateLayer`
 
 **Type:** `(id: `string`, patch: [Partial](API-Partial)) => `void``
 
 Patches one or more properties on an existing layer. Structural changes
-(noise type, blend mode, octaves, warp, animate) trigger an automatic
-shader recompilation.
+trigger an automatic shader recompilation for that layer's backend.
 
