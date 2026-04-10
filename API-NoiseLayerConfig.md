@@ -95,6 +95,14 @@ Layer opacity for blending. `0` is fully transparent, `1` is fully opaque.
 Color palette used to map noise values to colors. The noise output `[0, 1]` is
 interpolated across these stops in order. Minimum 2 stops, maximum 8.
 
+### `parent`
+
+**Type:** `string` | `null`
+
+Optional parent layer id. When set, this layer's [transform](API-transform) is
+composed with the parent's world transform each frame, Unity-style.
+A parentless layer is anchored directly to the canvas.
+
 ### `scale`
 
 **Type:** `number`
@@ -107,6 +115,13 @@ lower values produce broader, smoother patterns. Typical range: `0.1` - `12`.
 **Type:** `number`
 
 Animation speed multiplier. `0` freezes the layer; higher values animate faster.
+
+### `transform`
+
+**Type:** [Transform2D](API-Transform2D)
+
+Local 2D transform relative to the parent (or canvas). Optional because
+full-canvas backends like noise can ignore it; defaults to identity.
 
 ### `visible`
 

@@ -1,0 +1,25 @@
+# ExposedParam
+
+A parameter the user elected to keep adjustable at runtime. Exposed
+params become `scene.set(name, value)` calls on the compiled runtime.
+
+## Properties
+
+### `initial`
+
+**Type:** `unknown`
+
+Current value at compile time; the runtime starts from this.
+
+### `name`
+
+**Type:** `string`
+
+Stable name the runtime consumer uses to address the handle.
+
+### `path`
+
+**Type:** `string`
+
+Path into the original layer config (e.g., `"speed"`, `"palette.0"`).
+

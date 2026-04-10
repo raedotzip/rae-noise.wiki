@@ -3,6 +3,10 @@
 Serializable renderer configuration. Represents the complete state
 of all layers, suitable for JSON export/import.
 
+Reserved top-level keys: `scene`, `timeline`, `assets`, `post`,
+`bindings` — these are not implemented yet, but are reserved so future
+additions aren't breaking changes.
+
 **Example**
 
 ```ts
@@ -16,15 +20,45 @@ renderer.importConfig(saved);
 
 ## Properties
 
+### `assets`
+
+**Type:** `unknown`
+
+Reserved for future asset manifest (images, videos, LUTs).
+
+### `bindings`
+
+**Type:** `unknown`
+
+Reserved for future parameter-binding / expression system.
+
 ### `layers`
 
-**Type:** [Omit](API-Omit)[]
+**Type:** [LayerEntry](API-LayerEntry)[]
 
-Ordered layer stack (bottom to top), without runtime-only `id` fields.
+Ordered layer stack (bottom to top).
+
+### `post`
+
+**Type:** `unknown`
+
+Reserved for future post-processing pass list.
+
+### `scene`
+
+**Type:** `unknown`
+
+Reserved for future scene-level state (background, tone mapping, etc.).
+
+### `timeline`
+
+**Type:** `unknown`
+
+Reserved for future timeline / keyframe data.
 
 ### `version`
 
 **Type:** `number`
 
-Schema version for forward-compatible migrations.
+Manifest format version. Rarely changes — backend schemas version independently.
 

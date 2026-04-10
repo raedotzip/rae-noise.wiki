@@ -22,6 +22,15 @@ renderer.addLayer({ noiseType: "fbm", scale: 4 });
 
 Adds a new layer to the top of the stack.
 
+### `compile`
+
+**Type:** `() => [CompiledScene](API-CompiledScene)`
+
+Compile the current layer stack to a [CompiledScene](API-CompiledScene) for
+shipping to the minimal production runtime. Strips everything the
+runtime doesn't need (builders, defaults, validation) and bakes
+compile-time constants into shaders where possible.
+
 ### `destroy`
 
 **Type:** `() => `void``
@@ -75,6 +84,21 @@ Removes a layer by its id. If the id is not found, this is a no-op.
 
 Reorders layers to match the given id sequence. If the resulting order
 has fewer layers than the current stack, the reorder is skipped.
+
+### `setParent`
+
+**Type:** `(id: `string`, parentId: `string` | `null`) => `void``
+
+Reparents a layer in the scene graph. Passing `null` detaches the
+layer so it resolves directly against the canvas. Throws if the
+reparent would create a cycle.
+
+### `setTransform`
+
+**Type:** `(id: `string`, patch: [Partial](API-Partial)) => `void``
+
+Patches a layer's local [Transform2D](API-Transform2D). Does not trigger a
+shader recompile — transforms are per-frame state.
 
 ### `updateLayer`
 
