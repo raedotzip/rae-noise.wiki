@@ -1,22 +1,23 @@
 # resolveWorldTransforms()
 
-Walks a layer list and resolves each layer's world-space transform by
-composing its local [Transform2D](API-Transform2D) with its parent chain,
-Unity-style. Returns a map keyed by layer id.
+Walk a layer list and resolve each layer's world-space transform by
+composing its local [Transform2D](API-Transform2D) with its parent chain.
 
-Layers without a transform resolve to identity. Layers whose parent
-id can't be found are treated as parentless. Cycles are rejected by
-[Renderer.setParent](API-Renderer.setParent) at mutation time, so this walker trusts
-the graph is a forest.
+Returns a map keyed by layer id. Every layer in the input is guaranteed
+to have an entry in the output, even if it has no transform (identity is
+used as the fallback).
 
-The current implementation is intentionally simple 2D composition —
-position is additive in normalized canvas space, rotation adds,
-scale multiplies component-wise. It's fine for positioning layers
-hierarchically but it is *not* a true affine matrix compose, so
-rotating a parent does not orbit its children around the parent's
-position. That's a fine first cut because the current backends
-(noise) ignore transforms entirely; upgrade to matrix compose when
-a backend actually needs orbit behavior.
+**Returns** A map from layer id to resolved [WorldTransform](API-WorldTransform).
+
+**Example**
+
+```ts
+const transforms = resolveWorldTransforms(layers);
+for (const layer of layers) {
+  const world = transforms.get(layer.id)!;
+  plugin.render(layer, time, w, h, world);
+}
+```
 
 ## Signature
 
@@ -28,6 +29,6 @@ resolveWorldTransforms(layers: [NoiseLayerConfig](API-NoiseLayerConfig)[]): [Map
 
 | Name | Type | Description |
 |------|------|-------------|
-| `layers` | [NoiseLayerConfig](API-NoiseLayerConfig)[] |  |
+| `layers` | [NoiseLayerConfig](API-NoiseLayerConfig)[] | The ordered layer stack (bottom to top). |
 
 **Returns:** [Map](API-Map)

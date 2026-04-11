@@ -3,17 +3,14 @@
 Serializable renderer configuration. Represents the complete state
 of all layers, suitable for JSON export/import.
 
-Reserved top-level keys: `scene`, `timeline`, `assets`, `post`,
-`bindings` — these are not implemented yet, but are reserved so future
-additions aren't breaking changes.
-
 **Example**
 
 ```ts
+// Save to localStorage:
 const config = renderer.exportConfig();
 localStorage.setItem("my-preset", JSON.stringify(config));
 
-// Later:
+// Restore later:
 const saved = JSON.parse(localStorage.getItem("my-preset")!);
 renderer.importConfig(saved);
 ```
@@ -60,5 +57,5 @@ Reserved for future timeline / keyframe data.
 
 **Type:** `number`
 
-Manifest format version. Rarely changes — backend schemas version independently.
+Manifest format version. Rarely changes — plugin schemas version independently.
 

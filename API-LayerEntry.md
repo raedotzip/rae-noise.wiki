@@ -1,20 +1,29 @@
 # LayerEntry
 
-Manifest envelope for a single layer in an exported config. The envelope
-holds the shared compositor/scene-graph fields; the backend-specific
-payload lives inside the opaque `data` blob, owned by the backend's
-[Backend.serialize](API-Backend.serialize) / [Backend.deserialize](API-Backend.deserialize) pair.
+Manifest envelope for a single layer in an exported config.
 
-This shape lets the serializer stay backend-agnostic: adding a new
-backend doesn't require any changes to config or serializer code.
+The envelope holds the shared compositor/scene-graph fields; the
+plugin-specific payload lives inside the opaque [data](API-data) blob,
+owned by the plugin's [Plugin.serialize](API-Plugin.serialize) / [Plugin.deserialize](API-Plugin.deserialize)
+pair.
+
+This shape lets the serializer stay plugin-agnostic: adding a new
+plugin doesn't require any changes to config or serializer code.
+
+**Example**
+
+```ts
+const entry: LayerEntry = {
+  plugin: "noise",
+  bv: 1,
+  name: "background",
+  opacity: 0.8,
+  blendMode: "add",
+  data: { noiseType: "fbm", scale: 4, ... },
+};
+```
 
 ## Properties
-
-### `backend`
-
-**Type:** [BackendType](API-BackendType)
-
-Backend type string. Used to look up the correct (de)serializer.
 
 ### `blendMode`
 
@@ -26,13 +35,13 @@ Compositor blend mode.
 
 **Type:** `number`
 
-Backend schema version the `data` blob was written under.
+Plugin schema version the `data` blob was written under.
 
 ### `data`
 
 **Type:** `unknown`
 
-Backend-specific payload, opaque to the serializer.
+Plugin-specific payload, opaque to the serializer.
 
 ### `id`
 
@@ -59,6 +68,12 @@ Compositor opacity `[0, 1]`.
 **Type:** `string` | `null`
 
 Parent layer id for scene-graph transform inheritance.
+
+### `plugin`
+
+**Type:** [PluginType](API-PluginType)
+
+Plugin type string. Used to look up the correct (de)serializer.
 
 ### `transform`
 

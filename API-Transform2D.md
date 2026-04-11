@@ -4,12 +4,22 @@ A 2D affine transform describing a layer's position, rotation, and scale
 relative to its parent (or the canvas, if parentless).
 
 Position is in normalized canvas coordinates `[0, 1]`, where `(0.5, 0.5)`
-is the canvas center. Rotation is in radians. Scale is a uniform or
-per-axis multiplier applied after position/rotation.
+is the canvas center. Rotation is in radians. Scale is a per-axis
+multiplier applied after position/rotation.
 
 Transforms compose Unity-style: a child's world transform is its local
 transform multiplied by its parent's world transform, so moving a parent
 moves all its children.
+
+**Example**
+
+```ts
+// Offset a layer to the top-left quadrant, scaled down 50%:
+renderer.setTransform(layerId, {
+  position: [0.25, 0.25],
+  scale: [0.5, 0.5],
+});
+```
 
 ## Properties
 

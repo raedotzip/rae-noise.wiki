@@ -1,9 +1,11 @@
 # WorldTransform
 
-A resolved world-space transform passed to a backend's `render` method
-after the scene graph has been walked for the current frame. Backends
-that care about placement (sprites, particles) use this; backends that
-fill the entire canvas (noise) can ignore it.
+A resolved world-space transform passed to a plugin's [Plugin.render](API-Plugin.render)
+method after the scene graph has been walked for the current frame.
+
+Plugins that care about placement (sprites, particles) use this to position
+their draw calls. Plugins that fill the entire canvas (noise) can safely
+ignore it.
 
 ## Properties
 

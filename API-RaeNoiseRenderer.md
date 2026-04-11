@@ -12,6 +12,10 @@ import { createRenderer, defaultLayer } from "rae-noise";
 
 const renderer = createRenderer(document.querySelector("canvas")!);
 renderer.addLayer({ noiseType: "fbm", scale: 4 });
+renderer.addLayer({ noiseType: "worley", blendMode: "screen", opacity: 0.5 });
+
+// Clean up when done:
+renderer.destroy();
 ```
 
 ## Properties
@@ -21,6 +25,12 @@ renderer.addLayer({ noiseType: "fbm", scale: 4 });
 **Type:** `(layer: [Partial](API-Partial)) => `string``
 
 Adds a new layer to the top of the stack.
+
+**Example**
+
+```ts
+const id = renderer.addLayer({ noiseType: "fbm", scale: 4 });
+```
 
 ### `compile`
 
@@ -43,7 +53,6 @@ the resize observer. Call this when the renderer is no longer needed.
 **Type:** `() => [RendererConfig](API-RendererConfig)`
 
 Exports the current layer stack as a serializable JSON config.
-Layer ids are stripped — they are reassigned on import.
 
 ### `getLayers`
 
@@ -65,12 +74,27 @@ Validates and migrates the config if needed.
 Optional callback invoked roughly every 500 ms with the current
 frames-per-second count. Useful for performance overlays.
 
-### `registerBackend`
+**Example**
 
-**Type:** `(backend: [Backend](API-Backend)) => `void``
+```ts
+renderer.onFps = (fps) => {
+  document.getElementById("fps")!.textContent = `${fps} FPS`;
+};
+```
 
-Registers a custom rendering backend. Built-in backends (noise) are
-registered automatically.
+### `registerPlugin`
+
+**Type:** `(plugin: [Plugin](API-Plugin)) => `void``
+
+Registers a custom rendering plugin. Built-in plugins (noise) are
+registered automatically by [createRenderer](API-createRenderer).
+
+**Example**
+
+```ts
+renderer.registerPlugin(new ParticlePlugin());
+renderer.addLayer({ plugin: "particles", count: 1000 });
+```
 
 ### `removeLayer`
 
@@ -105,5 +129,11 @@ shader recompile — transforms are per-frame state.
 **Type:** `(id: `string`, patch: [Partial](API-Partial)) => `void``
 
 Patches one or more properties on an existing layer. Structural changes
-trigger an automatic shader recompilation for that layer's backend.
+trigger an automatic shader recompilation for that layer's plugin.
+
+**Example**
+
+```ts
+renderer.updateLayer(id, { scale: 8, speed: 0.5 });
+```
 

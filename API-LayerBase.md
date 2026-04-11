@@ -1,15 +1,25 @@
 # LayerBase
 
-Base properties shared by every layer regardless of backend.
-Backend-specific layer configs extend this interface.
+Base properties shared by every layer regardless of plugin type.
+
+Plugin-specific layer configs extend this interface and narrow the
+[plugin](API-plugin) field to a string literal for discriminated-union narrowing.
+
+**Example**
+
+```ts
+// Every layer has these fields, regardless of plugin:
+const base: LayerBase = {
+  id: "abc-123",
+  name: "background",
+  plugin: "noise",
+  opacity: 0.8,
+  blendMode: "add",
+  visible: true,
+};
+```
 
 ## Properties
-
-### `backend`
-
-**Type:** [BackendType](API-BackendType)
-
-Which rendering backend handles this layer.
 
 ### `blendMode`
 
@@ -43,12 +53,18 @@ Optional parent layer id. When set, this layer's [transform](API-transform) is
 composed with the parent's world transform each frame, Unity-style.
 A parentless layer is anchored directly to the canvas.
 
+### `plugin`
+
+**Type:** [PluginType](API-PluginType)
+
+Which rendering plugin handles this layer.
+
 ### `transform`
 
 **Type:** [Transform2D](API-Transform2D)
 
 Local 2D transform relative to the parent (or canvas). Optional because
-full-canvas backends like noise can ignore it; defaults to identity.
+full-canvas plugins like noise can ignore it; defaults to identity.
 
 ### `visible`
 

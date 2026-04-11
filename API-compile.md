@@ -1,28 +1,36 @@
 # compile()
 
-Compile an in-memory layer stack to a [CompiledScene](API-CompiledScene) the
-minimal production runtime can replay. Each backend contributes its
-own compiled payload via [Backend.compile](API-Backend.compile); the compiler just
-walks the list, assembles shared compositor state, and emits the
-envelope. Backend-specific optimization (dead-code elimination,
-constant inlining) lives inside each backend's `compile` hook.
+Compile an in-memory layer stack to a [CompiledScene](API-CompiledScene).
 
-Unlike the full renderer, a compiled scene has no notion of the
-backend registry, no shader builders, no defaults, and no
-validation — everything is either baked into `fragSrc` or stored
-as a constant in `data`.
+Walks all visible layers, delegates to each plugin's [Plugin.compile](API-Plugin.compile)
+hook, and assembles the results into a versioned envelope. Plugin-specific
+optimization (dead-code elimination, constant inlining) lives inside each
+plugin's `compile` method.
+
+**Returns** A compiled scene ready for the production runtime.
+
+**Example**
+
+```ts
+// Usually called indirectly via renderer.compile():
+const scene = renderer.compile();
+
+// Or directly if you have layers and plugins:
+import { compile } from "rae-noise";
+const scene = compile(layers, plugins);
+```
 
 ## Signature
 
 ```ts
-compile(layers: [NoiseLayerConfig](API-NoiseLayerConfig)[], backends: [Map](API-Map)): [CompiledScene](API-CompiledScene)
+compile(layers: [NoiseLayerConfig](API-NoiseLayerConfig)[], plugins: [Map](API-Map)): [CompiledScene](API-CompiledScene)
 ```
 
 ## Parameters
 
 | Name | Type | Description |
 |------|------|-------------|
-| `layers` | [NoiseLayerConfig](API-NoiseLayerConfig)[] |  |
-| `backends` | [Map](API-Map) |  |
+| `layers` | [NoiseLayerConfig](API-NoiseLayerConfig)[] | The ordered layer stack (bottom to top). |
+| `plugins` | [Map](API-Map) | Registry of rendering plugins, keyed by plugin type. |
 
 **Returns:** [CompiledScene](API-CompiledScene)

@@ -1,11 +1,29 @@
 # FlowType
 
-Flow types that control how noise coordinates evolve over time when animation is enabled.
+Flow types that control how noise coordinates evolve over time when
+animation is enabled.
 
-- `linear` — Translates the noise field along the [direction](API-direction) vector.
-- `radial` — Expands the noise field outward from the center over time.
-- `spiral` — Rotates the noise field around the center at a constant angular rate.
-- `vortex` — Distance-dependent rotation where inner regions spin faster than outer regions.
-- `turbulent` — Linear translation combined with simplex-based domain jitter for chaotic motion.
+Flow types only take effect when [NoiseLayerConfig.animate](API-NoiseLayerConfig.animate) is `true`.
+Some flow types use the [NoiseLayerConfig.direction](API-NoiseLayerConfig.direction) vector (linear,
+turbulent), while others derive motion from the center point (radial,
+spiral, vortex).
+
+| Type         | Motion                                                         |
+|--------------|----------------------------------------------------------------|
+| `linear`     | Translates along the [NoiseLayerConfig.direction](API-NoiseLayerConfig.direction) vector |
+| `radial`     | Expands outward from the canvas center                         |
+| `spiral`     | Rotates around the center at constant angular rate             |
+| `vortex`     | Distance-dependent rotation — inner regions spin faster        |
+| `turbulent`  | Linear translation + simplex-based domain jitter               |
+
+**Example**
+
+```ts
+renderer.addLayer({
+  flowType: "spiral",
+  animate: true,
+  speed: 0.5,
+});
+```
 
 **Type:** `"linear"` | `"radial"` | `"spiral"` | `"vortex"` | `"turbulent"`

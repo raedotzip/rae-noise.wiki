@@ -2,10 +2,21 @@
 
 Available noise generation algorithms.
 
-- `simplex` — Simplex noise, a gradient noise with fewer directional artifacts than Perlin.
-- `perlin` — Classic Perlin noise, a widely-used gradient noise function.
-- `worley` — Worley (cellular) noise, produces organic cell-like patterns.
-- `fbm` — Fractal Brownian Motion, layers multiple octaves of simplex noise for natural-looking detail.
-- `curl` — Curl noise, derived from the curl of a potential field — produces divergence-free, fluid-like patterns.
+Each algorithm produces a distinct visual character. Choose based on the
+aesthetic you need:
+
+| Type       | Character                                                        |
+|------------|------------------------------------------------------------------|
+| `simplex`  | Smooth gradient noise with few directional artifacts              |
+| `perlin`   | Classic gradient noise, slightly more grid-aligned than simplex   |
+| `worley`   | Cellular / Voronoi patterns — organic cell-like shapes            |
+| `fbm`      | Fractal Brownian Motion — multiple octaves of simplex for detail  |
+| `curl`     | Divergence-free, fluid-like patterns from a curl vector field     |
+
+**Example**
+
+```ts
+renderer.addLayer({ noiseType: "fbm", octaves: 6 });
+```
 
 **Type:** `"simplex"` | `"perlin"` | `"worley"` | `"fbm"` | `"curl"`

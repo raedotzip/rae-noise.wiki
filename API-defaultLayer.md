@@ -8,7 +8,7 @@ when the layer is added via [RaeNoiseRenderer.addLayer](API-RaeNoiseRenderer.add
 Default values:
 | Property       | Default          |
 |----------------|------------------|
-| `backend`      | `"noise"`        |
+| `plugin`       | `"noise"`        |
 | `noiseType`    | `"simplex"`      |
 | `scale`        | `3.0`            |
 | `octaves`      | `4`              |
@@ -17,7 +17,7 @@ Default values:
 | `flowType`     | `"linear"`       |
 | `contrast`     | `1.0`            |
 | `brightness`   | `0.0`            |
-| `palette`      | black -> white   |
+| `palette`      | black → white    |
 | `opacity`      | `1.0`            |
 | `blendMode`    | `"add"`          |
 | `animate`      | `true`           |

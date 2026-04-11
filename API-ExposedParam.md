@@ -1,7 +1,21 @@
 # ExposedParam
 
-A parameter the user elected to keep adjustable at runtime. Exposed
-params become `scene.set(name, value)` calls on the compiled runtime.
+A parameter the user elected to keep adjustable at runtime.
+
+Exposed params become `scene.set(name, value)` calls on the compiled
+runtime, allowing consumers to tweak specific values (speed, palette,
+opacity) without recompiling the scene.
+
+**Example**
+
+```ts
+// A speed parameter exposed for runtime control:
+const param: ExposedParam = {
+  name: "background-speed",
+  path: "speed",
+  initial: 0.3,
+};
+```
 
 ## Properties
 

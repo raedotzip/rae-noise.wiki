@@ -1,32 +1,41 @@
 # CompiledLayer
 
 A layer compiled to a format the minimal runtime can replay directly.
-Produced by [Backend.compile](API-Backend.compile) at design-time; consumed by the
-`rae-noise/runtime` entry point at production-time.
 
-The shape is deliberately opaque to the renderer — each backend decides
-what its compiled payload looks like (shader source + uniform table for
-noise, vertex buffer + instance data for particles, etc.).
+Produced by [Plugin.compile](API-Plugin.compile) at design-time; consumed by the
+`rae-noise/runtime` entry point at production-time. The shape is
+deliberately opaque to the renderer — each plugin decides what its
+compiled payload looks like (shader source + uniform table for noise,
+vertex buffer + instance data for particles, etc.).
+
+**Example**
+
+```ts
+// The noise plugin's compiled data looks like:
+{
+  plugin: "noise",
+  opacity: 1,
+  blendMode: "add",
+  data: {
+    fragSrc: "...",      // final GLSL source
+    constants: { ... },  // frozen uniform values
+  },
+}
+```
 
 ## Properties
-
-### `backend`
-
-**Type:** [BackendType](API-BackendType)
-
-Backend type that produced this layer. The runtime uses it to pick a replayer.
 
 ### `blendMode`
 
 **Type:** [BlendMode](API-BlendMode)
 
-
+Blend mode baked at compile time.
 
 ### `data`
 
 **Type:** `unknown`
 
-Backend-specific opaque payload (shaders, constants, uniform layout, etc.).
+Plugin-specific opaque payload (shaders, constants, uniform layout, etc.).
 
 ### `exposed`
 
@@ -39,6 +48,12 @@ Optional list of runtime-writable parameter handles exposed to the consumer.
 **Type:** `number`
 
 Shared compositor state baked at compile time.
+
+### `plugin`
+
+**Type:** [PluginType](API-PluginType)
+
+Plugin type that produced this layer. The runtime uses it to pick a replayer.
 
 ### `worldTransform`
 
