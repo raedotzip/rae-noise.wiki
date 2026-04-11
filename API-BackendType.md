@@ -1,6 +1,5 @@
 # BackendType
 
-Backend type string. Built-in types are strongly typed;
-third-party backends use arbitrary strings.
+Backend type string.
 
 **Type:** [BuiltinBackendType](API-BuiltinBackendType) | `intersection`

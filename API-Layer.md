@@ -1,7 +1,15 @@
 # Layer
 
 Discriminated union of all layer configuration types.
-Each backend adds its own config interface to this union.
-The `backend` field acts as the discriminant.
+
+**Example**
+
+```ts
+for (const layer of renderer.getLayers()) {
+  if (layer.backend === "noise") {
+    layer.scale; // typed
+  }
+}
+```
 
 **Type:** [NoiseLayerConfig](API-NoiseLayerConfig)

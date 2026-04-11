@@ -1,10 +1,6 @@
 # Backend
 
-Interface that all rendering backends must implement.
-Each backend owns its own shaders, geometry, per-frame rendering logic,
-AND its own config schema (serialize/deserialize) and compiled output
-(compile). This makes backends the unit of schema ownership: adding a
-new visual type is one new file with zero changes to shared code.
+Interface implemented by rendering backends.
 
 ## Properties
 
