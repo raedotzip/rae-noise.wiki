@@ -46,4 +46,4 @@ defaultLayer(): [Omit](API-Omit)
 
 ---
 
-_[Edit this page](https://github.com/raedotzip/rae-noise/blob/0c6c21ca6a091ac55d1b0b83b299fb04bb218fff/packages/core/src/renderer/defaults.ts#L59) · Generated from source. Changes to this page should be made in the repository, not the wiki._
+_[Edit this page](https://github.com/raedotzip/rae-noise/blob/e96c3e498112a948bc864b6aa57a59cc1d235c35/packages/core/src/renderer/defaults.ts#L59) · Generated from source. Changes to this page should be made in the repository, not the wiki._
