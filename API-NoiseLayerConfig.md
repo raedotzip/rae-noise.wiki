@@ -7,6 +7,18 @@ The noise plugin is the built-in visual type. It renders a fullscreen quad
 with a dynamically generated GLSL fragment shader that samples one of several
 noise algorithms and maps the result through a color palette.
 
+**Remarks**
+
+Properties are split into two categories by how they affect the GPU:
+
+**Structural** (trigger shader recompilation when changed):
+`noiseType`, `flowType`, `octaves`, `animate`, `warp` (zero ↔ nonzero),
+`curlStrength` (zero ↔ nonzero)
+
+**Uniform-only** (uploaded per-frame, no recompilation):
+`scale`, `speed`, `direction`, `contrast`, `brightness`, `palette`,
+`opacity`, `warp` (within nonzero range), `curlStrength` (within nonzero range)
+
 **Example**
 
 ```ts
@@ -23,6 +35,11 @@ renderer.addLayer({
   ],
 });
 ```
+
+**See also:**  - [defaultLayer](API-defaultLayer) for the full set of default values.
+ - [NoiseType](API-NoiseType) for available noise algorithms.
+ - [FlowType](API-FlowType) for available animation flow patterns.
+
 
 ## Properties
 
@@ -59,6 +76,11 @@ Contrast adjustment applied to the noise output. `1.0` is neutral; values above
 Curl flow strength. Advects the sampling point along a curl noise vector field,
 producing fluid-like displacement. `0` disables curl flow.
 
+**Remarks**
+
+Enabling curl (changing from 0 to nonzero or vice versa) triggers
+a shader recompilation because the curl GLSL chunk must be included/excluded.
+
 ### `direction`
 
 **Type:** [`number`, `number`]
@@ -66,11 +88,17 @@ producing fluid-like displacement. `0` disables curl flow.
 Normalized 2D direction vector `[x, y]` for linear and turbulent flow types.
 Controls the direction the noise pattern moves when animated.
 
+**Remarks**
+
+Only meaningful for `"linear"` and `"turbulent"` flow types.
+
 ### `flowType`
 
 **Type:** [FlowType](API-FlowType)
 
 The animation flow pattern applied when [animate](API-animate) is `true`.
+
+**See also:** [FlowType](API-FlowType) for descriptions of each flow pattern.
 
 ### `id`
 
@@ -97,6 +125,10 @@ The noise algorithm used to generate this layer's pattern.
 Number of octaves for fractal noise (`fbm` type only). Each octave adds
 progressively finer detail at half the amplitude. Range: `1` – `8`.
 
+**Remarks**
+
+Only meaningful when [noiseType](API-noiseType) is `"fbm"`. Ignored otherwise.
+
 ### `opacity`
 
 **Type:** `number`
@@ -110,6 +142,8 @@ Layer opacity for blending. `0` is fully transparent, `1` is fully opaque.
 Color palette used to map noise values to colors. The noise output `[0, 1]` is
 interpolated across these stops in order. Minimum 2 stops, maximum 8.
 
+**See also:** [PaletteStop](API-PaletteStop) for the color triplet format.
+
 ### `parent`
 
 **Type:** `string` | `null`
@@ -117,6 +151,8 @@ interpolated across these stops in order. Minimum 2 stops, maximum 8.
 Optional parent layer id. When set, this layer's [transform](API-transform) is
 composed with the parent's world transform each frame, Unity-style.
 A parentless layer is anchored directly to the canvas.
+
+**See also:** [RaeNoiseRenderer.setParent](API-RaeNoiseRenderer.setParent)
 
 ### `plugin`
 
@@ -137,12 +173,18 @@ lower values produce broader, smoother patterns. Typical range: `0.1` – `12`.
 
 Animation speed multiplier. `0` freezes the layer; higher values animate faster.
 
+**Remarks**
+
+Only takes effect when [animate](API-animate) is `true`.
+
 ### `transform`
 
 **Type:** [Transform2D](API-Transform2D)
 
 Local 2D transform relative to the parent (or canvas). Optional because
 full-canvas plugins like noise can ignore it; defaults to identity.
+
+**See also:** [RaeNoiseRenderer.setTransform](API-RaeNoiseRenderer.setTransform)
 
 ### `visible`
 
@@ -157,3 +199,11 @@ Whether this layer is rendered. Hidden layers consume no GPU time.
 Domain warp intensity. Displaces the noise sampling coordinates using a secondary
 simplex noise field, creating organic distortion. `0` disables warping.
 
+**Remarks**
+
+Enabling warp (changing from 0 to nonzero or vice versa) triggers
+a shader recompilation because the warp GLSL chunk must be included/excluded.
+
+---
+
+_[Edit this page](https://github.com/raedotzip/rae-noise/blob/fe5bb543fcc7b149246201e187ddd9238461ffd1/packages/core/src/types/index.d.ts#L310) · Generated from source. Changes to this page should be made in the repository, not the wiki._

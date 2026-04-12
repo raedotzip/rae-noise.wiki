@@ -23,6 +23,10 @@ const entry: LayerEntry = {
 };
 ```
 
+**See also:**  - [RendererConfig](API-RendererConfig) for the top-level config envelope.
+ - [Plugin.serialize](API-Plugin.serialize) for producing the `data` blob.
+
+
 ## Properties
 
 ### `blendMode`
@@ -87,3 +91,6 @@ Local 2D transform; omitted if identity.
 
 Whether this layer is rendered.
 
+---
+
+_[Edit this page](https://github.com/raedotzip/rae-noise/blob/fe5bb543fcc7b149246201e187ddd9238461ffd1/packages/core/src/types/index.d.ts#L737) · Generated from source. Changes to this page should be made in the repository, not the wiki._

@@ -16,6 +16,8 @@ const json = JSON.stringify(scene);
 // plugin code, builder, or validator.
 ```
 
+**See also:** [RaeNoiseRenderer.compile](API-RaeNoiseRenderer.compile) to produce a compiled scene.
+
 ## Properties
 
 ### `layers`
@@ -30,3 +32,6 @@ Ordered list of layers, bottom-to-top.
 
 Runtime format version. Bump when the replay contract changes.
 
+---
+
+_[Edit this page](https://github.com/raedotzip/rae-noise/blob/fe5bb543fcc7b149246201e187ddd9238461ffd1/packages/core/src/types/index.d.ts#L501) · Generated from source. Changes to this page should be made in the repository, not the wiki._

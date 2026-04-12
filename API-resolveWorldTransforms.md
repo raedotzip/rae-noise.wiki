@@ -32,3 +32,7 @@ resolveWorldTransforms(layers: [NoiseLayerConfig](API-NoiseLayerConfig)[]): [Map
 | `layers` | [NoiseLayerConfig](API-NoiseLayerConfig)[] | The ordered layer stack (bottom to top). |
 
 **Returns:** [Map](API-Map)
+
+---
+
+_[Edit this page](https://github.com/raedotzip/rae-noise/blob/fe5bb543fcc7b149246201e187ddd9238461ffd1/packages/core/src/renderer/sceneGraph.ts#L71) · Generated from source. Changes to this page should be made in the repository, not the wiki._

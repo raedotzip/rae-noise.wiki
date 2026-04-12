@@ -3,6 +3,12 @@
 Serializable renderer configuration. Represents the complete state
 of all layers, suitable for JSON export/import.
 
+**Remarks**
+
+Reserved top-level keys (`scene`, `timeline`, `assets`, `post`, `bindings`)
+are not implemented yet, but are reserved so future additions don't
+require a breaking version bump.
+
 **Example**
 
 ```ts
@@ -14,6 +20,10 @@ localStorage.setItem("my-preset", JSON.stringify(config));
 const saved = JSON.parse(localStorage.getItem("my-preset")!);
 renderer.importConfig(saved);
 ```
+
+**See also:**  - [RaeNoiseRenderer.exportConfig](API-RaeNoiseRenderer.exportConfig) to produce a config.
+ - [RaeNoiseRenderer.importConfig](API-RaeNoiseRenderer.importConfig) to consume a config.
+
 
 ## Properties
 
@@ -59,3 +69,6 @@ Reserved for future timeline / keyframe data.
 
 Manifest format version. Rarely changes — plugin schemas version independently.
 
+---
+
+_[Edit this page](https://github.com/raedotzip/rae-noise/blob/fe5bb543fcc7b149246201e187ddd9238461ffd1/packages/core/src/types/index.d.ts#L787) · Generated from source. Changes to this page should be made in the repository, not the wiki._

@@ -34,6 +34,11 @@ const renderer = createRenderer(canvas);
 renderer.importConfig(config);
 ```
 
+**See also:**  - [RaeNoiseRenderer](API-RaeNoiseRenderer) for the full public API.
+ - [Plugin](API-Plugin) for creating custom rendering plugins.
+ - [defaultLayer](API-defaultLayer) for default layer configuration values.
+
+
 ## Signature
 
 ```ts
@@ -47,3 +52,7 @@ createRenderer(canvas: [HTMLCanvasElement](API-HTMLCanvasElement)): [Renderer](A
 | `canvas` | [HTMLCanvasElement](API-HTMLCanvasElement) | The `<canvas>` element to render into. Must support WebGL2. |
 
 **Returns:** [Renderer](API-Renderer)
+
+---
+
+_[Edit this page](https://github.com/raedotzip/rae-noise/blob/fe5bb543fcc7b149246201e187ddd9238461ffd1/packages/core/src/renderer/renderer.ts#L531) · Generated from source. Changes to this page should be made in the repository, not the wiki._

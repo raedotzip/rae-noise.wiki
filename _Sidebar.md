@@ -1,8 +1,17 @@
-## Navigation
+### rae-noise
 
 - [Home](Home)
+- [Live demo ↗](https://raedotzip.github.io/rae-noise)
+- [GitHub ↗](https://github.com/raedotzip/rae-noise)
 
-## API Reference
+### Guides
+
+- [Architecture](Guide-Architecture)
+- [Plugin system](Guide-Plugin-System)
+- [Rendering pipeline](Guide-Rendering-Pipeline)
+- [Scene graph](Guide-Scene-Graph)
+
+### API Reference
 
 **Functions**
 
@@ -35,4 +44,3 @@
 - [NoiseType](API-NoiseType)
 - [PaletteStop](API-PaletteStop)
 - [PluginType](API-PluginType)
-

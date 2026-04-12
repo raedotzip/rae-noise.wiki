@@ -7,6 +7,13 @@ Plugins that care about placement (sprites, particles) use this to position
 their draw calls. Plugins that fill the entire canvas (noise) can safely
 ignore it.
 
+**Remarks**
+
+World transforms are recomputed every frame by [resolveWorldTransforms](API-resolveWorldTransforms).
+They are read-only snapshots — mutating them has no effect on the scene.
+
+**See also:** [Transform2D](API-Transform2D) for the local (pre-composition) version.
+
 ## Properties
 
 ### `anchor`
@@ -33,3 +40,6 @@ Final world-space rotation in radians.
 
 Final world-space scale `[sx, sy]`.
 
+---
+
+_[Edit this page](https://github.com/raedotzip/rae-noise/blob/fe5bb543fcc7b149246201e187ddd9238461ffd1/packages/core/src/types/index.d.ts#L207) · Generated from source. Changes to this page should be made in the repository, not the wiki._

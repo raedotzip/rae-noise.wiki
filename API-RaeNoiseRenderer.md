@@ -18,6 +18,10 @@ renderer.addLayer({ noiseType: "worley", blendMode: "screen", opacity: 0.5 });
 renderer.destroy();
 ```
 
+**See also:**  - [createRenderer](API-createRenderer) to create an instance.
+ - [defaultLayer](API-defaultLayer) for default layer configuration values.
+
+
 ## Properties
 
 ### `addLayer`
@@ -41,6 +45,8 @@ shipping to the minimal production runtime. Strips everything the
 runtime doesn't need (builders, defaults, validation) and bakes
 compile-time constants into shaders where possible.
 
+**See also:** [CompiledScene](API-CompiledScene) for the output format.
+
 ### `destroy`
 
 **Type:** `() => `void``
@@ -54,6 +60,8 @@ the resize observer. Call this when the renderer is no longer needed.
 
 Exports the current layer stack as a serializable JSON config.
 
+**See also:** [importConfig](API-importConfig) to restore a config.
+
 ### `getLayers`
 
 **Type:** `() => [NoiseLayerConfig](API-NoiseLayerConfig)[]`
@@ -66,6 +74,8 @@ Returns a shallow copy of the current layer stack, ordered bottom to top.
 
 Replaces the current layer stack with the layers from a config object.
 Validates and migrates the config if needed.
+
+**See also:** [exportConfig](API-exportConfig) to produce a config.
 
 ### `onFps`
 
@@ -95,6 +105,8 @@ registered automatically by [createRenderer](API-createRenderer).
 renderer.registerPlugin(new ParticlePlugin());
 renderer.addLayer({ plugin: "particles", count: 1000 });
 ```
+
+**See also:** [Plugin](API-Plugin) for the interface custom plugins must implement.
 
 ### `removeLayer`
 
@@ -137,3 +149,6 @@ trigger an automatic shader recompilation for that layer's plugin.
 renderer.updateLayer(id, { scale: 8, speed: 0.5 });
 ```
 
+---
+
+_[Edit this page](https://github.com/raedotzip/rae-noise/blob/fe5bb543fcc7b149246201e187ddd9238461ffd1/packages/core/src/types/index.d.ts#L827) · Generated from source. Changes to this page should be made in the repository, not the wiki._
