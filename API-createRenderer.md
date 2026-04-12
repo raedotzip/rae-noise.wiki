@@ -55,4 +55,4 @@ createRenderer(canvas: [HTMLCanvasElement](API-HTMLCanvasElement)): [Renderer](A
 
 ---
 
-_[Edit this page](https://github.com/raedotzip/rae-noise/blob/a50a1f7137fc6082b7279b51fd8c342223a680d2/packages/core/src/renderer/renderer.ts#L531) · Generated from source. Changes to this page should be made in the repository, not the wiki._
+_[Edit this page](https://github.com/raedotzip/rae-noise/blob/d780998f44f3ff37156a3e1dba5bc184944a1791/packages/core/src/renderer/renderer.ts#L531) · Generated from source. Changes to this page should be made in the repository, not the wiki._
