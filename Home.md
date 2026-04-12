@@ -50,6 +50,7 @@ That's it — you have an animated gradient filling the canvas. Everything else 
 ## Guides
 
 - [Architecture](Guide-Architecture)
+- [Ci system](Guide-Ci-System)
 - [Plugin system](Guide-Plugin-System)
 - [Rendering pipeline](Guide-Rendering-Pipeline)
 - [Scene graph](Guide-Scene-Graph)
