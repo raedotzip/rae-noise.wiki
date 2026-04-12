@@ -35,4 +35,4 @@ resolveWorldTransforms(layers: [NoiseLayerConfig](API-NoiseLayerConfig)[]): [Map
 
 ---
 
-_[Edit this page](https://github.com/raedotzip/rae-noise/blob/e96c3e498112a948bc864b6aa57a59cc1d235c35/packages/core/src/renderer/sceneGraph.ts#L71) · Generated from source. Changes to this page should be made in the repository, not the wiki._
+_[Edit this page](https://github.com/raedotzip/rae-noise/blob/96b9983d3d8574dc5552b38e155f48208f6bc443/packages/core/src/renderer/sceneGraph.ts#L71) · Generated from source. Changes to this page should be made in the repository, not the wiki._
