@@ -1,5 +1,7 @@
 # resolveWorldTransforms()
 
+> **Function** · API Reference
+
 Walk a layer list and resolve each layer's world-space transform by
 composing its local [Transform2D](API-Transform2D) with its parent chain.
 
@@ -11,13 +13,13 @@ used as the fallback).
 
 **Example**
 
-```ts
+````ts
 const transforms = resolveWorldTransforms(layers);
 for (const layer of layers) {
   const world = transforms.get(layer.id)!;
   plugin.render(layer, time, w, h, world);
 }
-```
+````
 
 ## Signature
 
@@ -35,4 +37,4 @@ resolveWorldTransforms(layers: [NoiseLayerConfig](API-NoiseLayerConfig)[]): [Map
 
 ---
 
-_[Edit this page](https://github.com/raedotzip/rae-noise/blob/b5ed2b30072c756d1156d3c86af7437ddc056789/packages/core/src/renderer/sceneGraph.ts#L71) · Generated from source. Changes to this page should be made in the repository, not the wiki._
+_[Edit this page](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/renderer/sceneGraph.ts#L71) · Generated from source. Changes to this page should be made in the repository, not the wiki._

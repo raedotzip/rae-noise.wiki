@@ -8,19 +8,19 @@ destination color).
 
 | Mode       | Effect                                                            |
 |------------|-------------------------------------------------------------------|
-| `add`      | Additive — brightens by summing color values                      |
-| `multiply` | Darkens — multiplies source and destination colors                |
-| `screen`   | Lightens — inverse of multiply, useful for glows                  |
-| `overlay`  | Contrast boost — combines multiply and screen by luminance        |
+| ``add``      | Additive — brightens by summing color values                      |
+| ``multiply`` | Darkens — multiplies source and destination colors                |
+| ``screen``   | Lightens — inverse of multiply, useful for glows                  |
+| ``overlay``  | Contrast boost — combines multiply and screen by luminance        |
 
 **Example**
 
-```ts
+````ts
 renderer.addLayer({ blendMode: "screen", opacity: 0.5 });
-```
+````
 
 **Type:** `"add"` | `"multiply"` | `"screen"` | `"overlay"`
 
 ---
 
-_[Edit this page](https://github.com/raedotzip/rae-noise/blob/b5ed2b30072c756d1156d3c86af7437ddc056789/packages/core/src/types/index.d.ts#L74) · Generated from source. Changes to this page should be made in the repository, not the wiki._
+_[Edit this page](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L74) · Generated from source. Changes to this page should be made in the repository, not the wiki._

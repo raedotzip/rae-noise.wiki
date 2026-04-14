@@ -1,25 +1,36 @@
 # ExposedParam
 
+> **Interface** · API Reference
+
 A parameter the user elected to keep adjustable at runtime.
 
-Exposed params become `scene.set(name, value)` calls on the compiled
+Exposed params become ``scene.set(name, value)`` calls on the compiled
 runtime, allowing consumers to tweak specific values (speed, palette,
 opacity) without recompiling the scene.
 
 **Example**
 
-```ts
+````ts
 // A speed parameter exposed for runtime control:
 const param: ExposedParam = {
   name: "background-speed",
   path: "speed",
   initial: 0.3,
 };
-```
+````
 
-## Properties
+> **On this page**
+>
+> - [Other](#other)
+
+## API
+
+<details>
+<summary><strong>Other</strong></summary>
 
 ### `initial`
+
+_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L480#L480)_
 
 **Type:** `unknown`
 
@@ -27,16 +38,22 @@ Current value at compile time; the runtime starts from this.
 
 ### `name`
 
+_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L476#L476)_
+
 **Type:** `string`
 
-Stable name the runtime consumer uses to address the handle.
+Stable [name](#name) the runtime consumer uses to address the handle.
 
 ### `path`
 
+_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L478#L478)_
+
 **Type:** `string`
 
-Path into the original layer config (e.g., `"speed"`, `"palette.0"`).
+Path into the original layer config (e.g., ``"speed"``, ``"palette.0"``).
+
+</details>
 
 ---
 
-_[Edit this page](https://github.com/raedotzip/rae-noise/blob/b5ed2b30072c756d1156d3c86af7437ddc056789/packages/core/src/types/index.d.ts#L474) · Generated from source. Changes to this page should be made in the repository, not the wiki._
+_[Edit this page](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L474) · Generated from source. Changes to this page should be made in the repository, not the wiki._

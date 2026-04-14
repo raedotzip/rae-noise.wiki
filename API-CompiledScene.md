@@ -1,6 +1,8 @@
 # CompiledScene
 
-A fully compiled scene, ready to be handed to the `rae-noise/runtime`
+> **Interface** · API Reference
+
+A fully compiled scene, ready to be handed to the ``rae-noise/runtime``
 entry point.
 
 Contains no plugin code, no shader builders, no validation — just the
@@ -9,29 +11,42 @@ production-time handoff format.
 
 **Example**
 
-```ts
+````ts
 const scene: CompiledScene = renderer.compile();
 const json = JSON.stringify(scene);
 // Ship `json` to production — the runtime replays it without any
 // plugin code, builder, or validator.
-```
+````
 
 **See also:** [RaeNoiseRenderer.compile](API-RaeNoiseRenderer.compile) to produce a compiled scene.
 
-## Properties
+> **On this page**
+>
+> - [Other](#other)
+
+## API
+
+<details>
+<summary><strong>Other</strong></summary>
 
 ### `layers`
 
+_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L505#L505)_
+
 **Type:** [CompiledLayer](API-CompiledLayer)[]
 
-Ordered list of layers, bottom-to-top.
+Ordered list of [layers](#layers), bottom-to-top.
 
 ### `v`
+
+_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L503#L503)_
 
 **Type:** `number`
 
 Runtime format version. Bump when the replay contract changes.
 
+</details>
+
 ---
 
-_[Edit this page](https://github.com/raedotzip/rae-noise/blob/b5ed2b30072c756d1156d3c86af7437ddc056789/packages/core/src/types/index.d.ts#L501) · Generated from source. Changes to this page should be made in the repository, not the wiki._
+_[Edit this page](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L501) · Generated from source. Changes to this page should be made in the repository, not the wiki._
