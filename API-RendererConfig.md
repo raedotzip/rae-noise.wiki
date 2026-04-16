@@ -38,7 +38,7 @@ renderer.importConfig(saved);
 
 ### `assets`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L797#L797)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L797#L797)_
 
 **Type:** `unknown`
 
@@ -46,7 +46,7 @@ Reserved for future asset manifest (images, videos, LUTs).
 
 ### `bindings`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L801#L801)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L801#L801)_
 
 **Type:** `unknown`
 
@@ -54,7 +54,7 @@ Reserved for future parameter-binding / expression system.
 
 ### `layers`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L791#L791)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L791#L791)_
 
 **Type:** [LayerEntry](API-LayerEntry)[]
 
@@ -62,7 +62,7 @@ Ordered layer stack (bottom to top).
 
 ### `post`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L799#L799)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L799#L799)_
 
 **Type:** `unknown`
 
@@ -70,7 +70,7 @@ Reserved for future [post](#post)-processing pass list.
 
 ### `scene`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L793#L793)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L793#L793)_
 
 **Type:** `unknown`
 
@@ -78,7 +78,7 @@ Reserved for future [scene](#scene)-level state (background, tone mapping, etc.)
 
 ### `timeline`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L795#L795)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L795#L795)_
 
 **Type:** `unknown`
 
@@ -86,7 +86,7 @@ Reserved for future [timeline](#timeline) / keyframe data.
 
 ### `version`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L789#L789)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L789#L789)_
 
 **Type:** `number`
 
@@ -96,4 +96,4 @@ Manifest format [version](#version). Rarely changes — plugin schemas [version]
 
 ---
 
-_[Edit this page](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L787) · Generated from source. Changes to this page should be made in the repository, not the wiki._
+_[Edit this page](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L787) · Generated from source. Changes to this page should be made in the repository, not the wiki._

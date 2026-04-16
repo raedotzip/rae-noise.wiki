@@ -66,7 +66,7 @@ renderer.addLayer({ plugin: "particles", count: 1000, size: 2 });
 
 ### `schemaVersion`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L582#L582)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L582#L582)_
 
 **Type:** `number`
 
@@ -82,7 +82,7 @@ without bumping the top-level config version.
 
 ### `type`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L570#L570)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L570#L570)_
 
 **Type:** [PluginType](API-PluginType)
 
@@ -91,7 +91,7 @@ Must match the [LayerBase.plugin](API-LayerBase.plugin) discriminant on layers t
 
 ### `compile`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L706#L706)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L706#L706)_
 
 ```ts
 compile(layer: [L](API-L)): [CompiledLayer](API-CompiledLayer)
@@ -122,7 +122,7 @@ have access to the plugin's builder, chunks, or schema.
 
 ### `deserialize`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L685#L685)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L685#L685)_
 
 ```ts
 deserialize(data: `unknown`, version: `number`): [Omit](API-Omit)
@@ -153,7 +153,7 @@ The caller supplies the shared [LayerBase](API-LayerBase) fields separately;
 
 ### `destroy`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L647#L647)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L647#L647)_
 
 ```ts
 destroy(): `void`
@@ -164,7 +164,7 @@ textures, VAOs). Called when the renderer is destroyed.
 
 ### `init`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L590#L590)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L590#L590)_
 
 ```ts
 init(gl: [WebGL2RenderingContext](API-WebGL2RenderingContext)): `void`
@@ -181,7 +181,7 @@ Create WebGL programs, buffers, textures, and other GPU resources here.
 
 ### `needsRecompile`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L624#L624)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L624#L624)_
 
 ```ts
 needsRecompile(prev: [L](API-L), next: [L](API-L)): `boolean`
@@ -207,7 +207,7 @@ they are uploaded per-frame without recompilation.
 
 ### `recompile`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L633#L633)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L633#L633)_
 
 ```ts
 recompile(layerId: `string`, layer: [L](API-L)): `void`
@@ -225,7 +225,7 @@ Only called after [needsRecompile](#needsrecompile) returns ``true``.
 
 ### `removeLayer`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L641#L641)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L641#L641)_
 
 ```ts
 removeLayer(layerId: `string`): `void`
@@ -242,7 +242,7 @@ Called when a layer is removed. Clean up any per-layer GPU resources
 
 ### `render`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L603#L603)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L603#L603)_
 
 ```ts
 render(layer: [L](API-L), time: `number`, width: `number`, height: `number`, worldTransform: [WorldTransform](API-WorldTransform)): `void`
@@ -263,7 +263,7 @@ The compositor binds the layer's FBO before calling this.
 
 ### `serialize`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L665#L665)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L665#L665)_
 
 ```ts
 serialize(layer: [L](API-L)): `unknown`
@@ -292,4 +292,4 @@ non-serializable types — the data must survive ``JSON.stringify``.
 
 ---
 
-_[Edit this page](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L565) · Generated from source. Changes to this page should be made in the repository, not the wiki._
+_[Edit this page](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L565) · Generated from source. Changes to this page should be made in the repository, not the wiki._

@@ -54,7 +54,7 @@ renderer.addLayer({
 
 ### `animate`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L364#L364)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L364#L364)_
 
 **Type:** `boolean`
 
@@ -62,7 +62,7 @@ Whether this layer's noise coordinates evolve over time.
 
 ### `blendMode`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L251#L251)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L251#L251)_
 
 **Type:** [BlendMode](API-BlendMode)
 
@@ -70,7 +70,7 @@ How this layer composites onto the layers below it.
 
 ### `brightness`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L355#L355)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L355#L355)_
 
 **Type:** `number`
 
@@ -79,7 +79,7 @@ values brighten, negative values darken. Range: ``-1`` – ``1``.
 
 ### `contrast`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L350#L350)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L350#L350)_
 
 **Type:** `number`
 
@@ -88,7 +88,7 @@ Contrast adjustment applied to the noise output. ``1.0`` is neutral; values abov
 
 ### `curlStrength`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L380#L380)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L380#L380)_
 
 **Type:** `number`
 
@@ -102,7 +102,7 @@ a shader recompilation because the curl GLSL chunk must be included/excluded.
 
 ### `direction`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L339#L339)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L339#L339)_
 
 **Type:** [`number`, `number`]
 
@@ -115,7 +115,7 @@ Only meaningful for ``"linear"`` and ``"turbulent"`` flow types.
 
 ### `flowType`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L345#L345)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L345#L345)_
 
 **Type:** [FlowType](API-FlowType)
 
@@ -125,7 +125,7 @@ The animation flow pattern applied when [animate](#animate) is ``true``.
 
 ### `id`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L243#L243)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L243#L243)_
 
 **Type:** `string`
 
@@ -133,7 +133,7 @@ Unique identifier assigned by the renderer when a layer is added.
 
 ### `name`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L245#L245)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L245#L245)_
 
 **Type:** `string`
 
@@ -141,7 +141,7 @@ Human-readable display [name](#name) shown in the layer UI.
 
 ### `noiseType`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L314#L314)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L314#L314)_
 
 **Type:** [NoiseType](API-NoiseType)
 
@@ -149,7 +149,7 @@ The noise algorithm used to generate this layer's pattern.
 
 ### `octaves`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L326#L326)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L326#L326)_
 
 **Type:** `number`
 
@@ -162,7 +162,7 @@ Only meaningful when [noiseType](#noisetype) is ``"fbm"``. Ignored otherwise.
 
 ### `opacity`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L249#L249)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L249#L249)_
 
 **Type:** `number`
 
@@ -170,7 +170,7 @@ Layer [opacity](#opacity) for blending. ``0`` is fully transparent, ``1`` is ful
 
 ### `palette`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L362#L362)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L362#L362)_
 
 **Type:** [PaletteStop](API-PaletteStop)[]
 
@@ -181,7 +181,7 @@ interpolated across these stops in order. Minimum 2 stops, maximum 8.
 
 ### `parent`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L261#L261)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L261#L261)_
 
 **Type:** `string` | `null`
 
@@ -193,7 +193,7 @@ A parentless layer is anchored directly to the canvas.
 
 ### `plugin`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L312#L312)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L312#L312)_
 
 **Type:** `"noise"`
 
@@ -201,7 +201,7 @@ Discriminant — this layer is handled by the built-in noise [plugin](#plugin).
 
 ### `scale`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L319#L319)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L319#L319)_
 
 **Type:** `number`
 
@@ -210,7 +210,7 @@ lower values produce broader, smoother patterns. Typical range: ``0.1`` – ``12
 
 ### `speed`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L332#L332)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L332#L332)_
 
 **Type:** `number`
 
@@ -222,7 +222,7 @@ Only takes effect when [animate](#animate) is ``true``.
 
 ### `transform`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L268#L268)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L268#L268)_
 
 **Type:** [Transform2D](API-Transform2D)
 
@@ -233,7 +233,7 @@ full-canvas plugins like noise can ignore it; defaults to identity.
 
 ### `visible`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L253#L253)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L253#L253)_
 
 **Type:** `boolean`
 
@@ -241,7 +241,7 @@ Whether this layer is rendered. Hidden layers consume no GPU time.
 
 ### `warp`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L372#L372)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L372#L372)_
 
 **Type:** `number`
 
@@ -257,4 +257,4 @@ a shader recompilation because the [warp](#warp) GLSL chunk must be included/exc
 
 ---
 
-_[Edit this page](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L310) · Generated from source. Changes to this page should be made in the repository, not the wiki._
+_[Edit this page](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L310) · Generated from source. Changes to this page should be made in the repository, not the wiki._

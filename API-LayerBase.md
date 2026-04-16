@@ -34,7 +34,7 @@ const base: LayerBase = {
 
 ### `blendMode`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L251#L251)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L251#L251)_
 
 **Type:** [BlendMode](API-BlendMode)
 
@@ -42,7 +42,7 @@ How this layer composites onto the layers below it.
 
 ### `id`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L243#L243)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L243#L243)_
 
 **Type:** `string`
 
@@ -50,7 +50,7 @@ Unique identifier assigned by the renderer when a layer is added.
 
 ### `name`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L245#L245)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L245#L245)_
 
 **Type:** `string`
 
@@ -58,7 +58,7 @@ Human-readable display [name](#name) shown in the layer UI.
 
 ### `opacity`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L249#L249)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L249#L249)_
 
 **Type:** `number`
 
@@ -66,7 +66,7 @@ Layer [opacity](#opacity) for blending. ``0`` is fully transparent, ``1`` is ful
 
 ### `parent`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L261#L261)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L261#L261)_
 
 **Type:** `string` | `null`
 
@@ -78,7 +78,7 @@ A parentless layer is anchored directly to the canvas.
 
 ### `plugin`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L247#L247)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L247#L247)_
 
 **Type:** [PluginType](API-PluginType)
 
@@ -86,7 +86,7 @@ Which rendering [plugin](#plugin) handles this layer.
 
 ### `transform`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L268#L268)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L268#L268)_
 
 **Type:** [Transform2D](API-Transform2D)
 
@@ -97,7 +97,7 @@ full-canvas plugins like noise can ignore it; defaults to identity.
 
 ### `visible`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L253#L253)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L253#L253)_
 
 **Type:** `boolean`
 
@@ -107,4 +107,4 @@ Whether this layer is rendered. Hidden layers consume no GPU time.
 
 ---
 
-_[Edit this page](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L241) · Generated from source. Changes to this page should be made in the repository, not the wiki._
+_[Edit this page](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L241) · Generated from source. Changes to this page should be made in the repository, not the wiki._

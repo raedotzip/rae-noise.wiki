@@ -39,7 +39,7 @@ renderer.setTransform(layerId, {
 
 ### `anchor`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L190#L190)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L190#L190)_
 
 **Type:** [`number`, `number`]
 
@@ -47,7 +47,7 @@ Rotation/[scale](#scale) pivot in normalized layer coordinates. Defaults to ``[0
 
 ### `position`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L184#L184)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L184#L184)_
 
 **Type:** [`number`, `number`]
 
@@ -55,7 +55,7 @@ Position offset in normalized canvas coordinates (0..1).
 
 ### `rotation`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L186#L186)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L186#L186)_
 
 **Type:** `number`
 
@@ -63,7 +63,7 @@ Rotation in radians, applied around the layer's [anchor](#anchor).
 
 ### `scale`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L188#L188)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L188#L188)_
 
 **Type:** [`number`, `number`]
 
@@ -73,4 +73,4 @@ Scale factor ``[sx, sy]``. ``[1, 1]`` is identity.
 
 ---
 
-_[Edit this page](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L182) · Generated from source. Changes to this page should be made in the repository, not the wiki._
+_[Edit this page](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L182) · Generated from source. Changes to this page should be made in the repository, not the wiki._

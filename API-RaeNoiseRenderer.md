@@ -35,7 +35,7 @@ renderer.destroy();
 
 ### `addLayer`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L840#L840)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L840#L840)_
 
 **Type:** `(layer: [Partial](API-Partial)) => `string``
 
@@ -49,7 +49,7 @@ const id = renderer.addLayer({ noiseType: "fbm", scale: 4 });
 
 ### `compile`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L911#L911)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L911#L911)_
 
 **Type:** `() => [CompiledScene](API-CompiledScene)`
 
@@ -62,7 +62,7 @@ runtime doesn't need (builders, defaults, validation) and bakes
 
 ### `destroy`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L872#L872)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L872#L872)_
 
 **Type:** `() => `void``
 
@@ -71,7 +71,7 @@ the resize observer. Call this when the renderer is no longer needed.
 
 ### `exportConfig`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L889#L889)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L889#L889)_
 
 **Type:** `() => [RendererConfig](API-RendererConfig)`
 
@@ -81,7 +81,7 @@ Exports the current layer stack as a serializable JSON config.
 
 ### `getLayers`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L866#L866)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L866#L866)_
 
 **Type:** `() => [NoiseLayerConfig](API-NoiseLayerConfig)[]`
 
@@ -89,7 +89,7 @@ Returns a shallow copy of the current layer stack, ordered bottom to top.
 
 ### `importConfig`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L899#L899)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L899#L899)_
 
 **Type:** `(config: [RendererConfig](API-RendererConfig)) => `void``
 
@@ -100,7 +100,7 @@ Validates and migrates the config if needed.
 
 ### `onFps`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L962#L962)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L962#L962)_
 
 **Type:** `(fps: `number`) => `void``
 
@@ -117,7 +117,7 @@ renderer.onFps = (fps) => {
 
 ### `registerPlugin`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L949#L949)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L949#L949)_
 
 **Type:** `(plugin: [Plugin](API-Plugin)) => `void``
 
@@ -135,7 +135,7 @@ renderer.addLayer({ plugin: "particles", count: 1000 });
 
 ### `removeLayer`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L847#L847)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L847#L847)_
 
 **Type:** `(id: `string`) => `void``
 
@@ -143,7 +143,7 @@ Removes a layer by its id. If the id is not found, this is a no-op.
 
 ### `reorderLayers`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L880#L880)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L880#L880)_
 
 **Type:** `(ids: `string`[]) => `void``
 
@@ -152,7 +152,7 @@ has fewer layers than the current stack, the reorder is skipped.
 
 ### `setParent`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L922#L922)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L922#L922)_
 
 **Type:** `(id: `string`, parentId: `string` | `null`) => `void``
 
@@ -162,7 +162,7 @@ reparent would create a cycle.
 
 ### `setTransform`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L931#L931)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L931#L931)_
 
 **Type:** `(id: `string`, patch: [Partial](API-Partial)) => `void``
 
@@ -171,7 +171,7 @@ shader recompile — transforms are per-frame state.
 
 ### `updateLayer`
 
-_[Source](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L861#L861)_
+_[Source](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L861#L861)_
 
 **Type:** `(id: `string`, patch: [Partial](API-Partial)) => `void``
 
@@ -188,4 +188,4 @@ renderer.updateLayer(id, { scale: 8, speed: 0.5 });
 
 ---
 
-_[Edit this page](https://github.com/raedotzip/rae-noise/blob/1fdc66c586b812afe36f9488f6713a0f0aeead5c/packages/core/src/types/index.d.ts#L827) · Generated from source. Changes to this page should be made in the repository, not the wiki._
+_[Edit this page](https://github.com/raedotzip/rae-noise/blob/60989f8132a28c03a4ecad7008e3e14162b34854/packages/core/src/types/index.d.ts#L827) · Generated from source. Changes to this page should be made in the repository, not the wiki._
